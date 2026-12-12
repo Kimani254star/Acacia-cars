@@ -12,19 +12,19 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-carbon-100 text-carbon-800 font-sans antialiased selection:bg-crimson-600 selection:text-white">
+<body class="bg-carbon-100 text-carbon-800 font-sans antialiased selection:bg-crimson-600 selection:text-white transition-colors duration-200">
 
-    <!-- Toast Notification Container (Replaces alert()) -->
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Mobile Sidebar Backdrop -->
-    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-carbon-950/60 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-carbon-950/60 backdrop-blur-sm z-30 hidden lg:hidden transition-opacity"></div>
 
     <div class="flex min-h-screen relative">
-        
-        <!-- LEFT SIDEBAR -->
+
+        <!-- LEFT DARK SIDEBAR -->
         <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 bg-carbon-950 text-carbon-100 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 border-r border-carbon-800/80 shadow-2xl lg:shadow-none">
-            
+
             <!-- Brand Logo Header -->
             <div class="p-6 border-b border-carbon-800/90 flex items-center justify-between">
                 <div class="flex items-center gap-3 cursor-pointer" onclick="switchNav('browse')">
@@ -41,19 +41,21 @@
                 </button>
             </div>
 
+            <!-- #currency-box is inserted here by script -->
+
             <!-- Scrollable Sidebar Content -->
             <div class="flex-1 overflow-y-auto px-5 py-5 space-y-6">
-                
+
                 <!-- Quick Navigation Links -->
                 <div>
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-carbon-400 px-2 mb-2">Showroom Navigation</p>
                     <nav class="space-y-1">
-                        <button onclick="switchNav('browse')" id="nav-browse" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium bg-carbon-800 text-white shadow-xs transition-all">
+                        <button onclick="switchNav('browse')" id="nav-browse" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium bg-carbon-800 text-white shadow-sm transition-all">
                             <span class="flex items-center gap-3">
                                 <i data-lucide="car-front" class="w-4 h-4 text-crimson-500"></i>
                                 Browse Inventory
                             </span>
-                            <span id="nav-total-badge" class="text-xs bg-carbon-950 text-carbon-200 px-2 py-0.5 rounded-full font-semibold">10</span>
+                            <span id="nav-total-badge" class="text-xs bg-carbon-950 text-carbon-200 px-2 py-0.5 rounded-full font-semibold">70</span>
                         </button>
 
                         <button onclick="switchNav('saved')" id="nav-saved" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-carbon-300 hover:bg-carbon-900 hover:text-white transition-all">
@@ -61,7 +63,7 @@
                                 <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
                                 Saved Vehicles
                             </span>
-                            <span id="nav-saved-badge" class="text-xs bg-carbon-800 text-crimson-400 px-2 py-0.5 rounded-full font-semibold">0</span>
+                            <span id="nav-saved-badge" class="text-xs bg-carbon-800 text-crimson-400 px-2 py-0.5 rounded-full font-semibold">2</span>
                         </button>
 
                         <button onclick="openSellModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-carbon-300 hover:bg-carbon-900 hover:text-white transition-all">
@@ -103,40 +105,32 @@
                         </button>
                     </div>
 
-                    <!-- Make / Brand Dropdown -->
+                    <!-- Make / Manufacturer Dropdown (Dynamically Populated) -->
                     <div class="space-y-1.5">
                         <label class="text-xs font-medium text-carbon-300 block">Make / Manufacturer</label>
                         <div class="relative">
                             <select id="filter-make" onchange="applyFilters()" class="w-full bg-carbon-900 border border-carbon-700 text-white text-sm rounded-xl px-3.5 py-2.5 appearance-none focus:outline-none focus:border-crimson-500 transition-colors">
                                 <option value="all">All Makes & Brands</option>
-                                <option value="Toyota">Toyota</option>
-                                <option value="BMW">BMW</option>
-                                <option value="Mercedes-Benz">Mercedes-Benz</option>
-                                <option value="Porsche">Porsche</option>
-                                <option value="Audi">Audi</option>
-                                <option value="Ford">Ford</option>
-                                <option value="Land Rover">Land Rover</option>
-                                <option value="Subaru">Subaru</option>
                             </select>
                             <i data-lucide="chevron-down" class="w-4 h-4 text-carbon-400 absolute right-3 top-3 pointer-events-none"></i>
                         </div>
                     </div>
 
-                    <!-- Max Price Slider & Min/Max Inputs -->
+                    <!-- Max Budget Slider + Min/Max Inputs -->
                     <div class="space-y-2">
                         <div class="flex justify-between text-xs">
                             <label class="font-medium text-carbon-300">Max Budget</label>
                             <span id="price-slider-display" class="text-crimson-400 font-semibold">Any Price</span>
                         </div>
-                        <input type="range" id="filter-price-slider" min="20000" max="160000" step="5000" value="160000" oninput="syncPriceSlider(this.value)" class="w-full accent-crimson-600 bg-carbon-800 h-1.5 rounded-lg cursor-pointer">
+                        <input type="range" id="filter-price-slider" min="25000" max="250000" step="5000" value="250000" oninput="syncPriceSlider(this.value)" class="w-full accent-crimson-600 bg-carbon-800 h-1.5 rounded-lg cursor-pointer">
                         <div class="grid grid-cols-2 gap-2 pt-1">
                             <div class="relative">
                                 <span class="absolute left-3 top-2 text-xs text-carbon-400">$</span>
-                                <input type="number" id="filter-min-price" placeholder="Min" onchange="applyFilters()" class="w-full bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl pl-6 pr-2 py-2 focus:outline-none focus:border-crimson-500 placeholder:text-carbon-500">
+                                <input type="number" id="filter-min-price" min="0" step="1000" placeholder="Min" onchange="applyFilters()" class="w-full bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl pl-6 pr-2 py-2 focus:outline-none focus:border-crimson-500 placeholder:text-carbon-500">
                             </div>
                             <div class="relative">
                                 <span class="absolute left-3 top-2 text-xs text-carbon-400">$</span>
-                                <input type="number" id="filter-max-price" placeholder="Max" onchange="syncMaxPriceInput(this.value)" class="w-full bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl pl-6 pr-2 py-2 focus:outline-none focus:border-crimson-500 placeholder:text-carbon-500">
+                                <input type="number" id="filter-max-price" min="0" step="1000" placeholder="Max" onchange="syncMaxPriceInput(this.value)" class="w-full bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl pl-6 pr-2 py-2 focus:outline-none focus:border-crimson-500 placeholder:text-carbon-500">
                             </div>
                         </div>
                     </div>
@@ -156,14 +150,14 @@
                         </div>
                     </div>
 
-                    <!-- Year Range Selector -->
+                    <!-- Model Year Range Selector -->
                     <div class="space-y-1.5">
                         <label class="text-xs font-medium text-carbon-300 block">Model Year Range</label>
                         <div class="grid grid-cols-2 gap-2">
                             <select id="filter-min-year" onchange="applyFilters()" class="bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-crimson-500">
-                                <option value="2018">From 2018</option>
                                 <option value="2020">From 2020</option>
                                 <option value="2022">From 2022</option>
+                                <option value="2023" selected>From 2023</option>
                                 <option value="2024">From 2024</option>
                                 <option value="2025">2025 & Newer</option>
                             </select>
@@ -171,7 +165,7 @@
                                 <option value="2026" selected>To 2026</option>
                                 <option value="2025">To 2025</option>
                                 <option value="2024">To 2024</option>
-                                <option value="2022">To 2022</option>
+                                <option value="2023">To 2023</option>
                             </select>
                         </div>
                     </div>
@@ -181,33 +175,33 @@
                         <label class="text-xs font-medium text-carbon-300 block">Body Style</label>
                         <div class="grid grid-cols-2 gap-2">
                             <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
-                                <input type="checkbox" value="SUV" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
-                                <span>SUV / 4x4</span>
+                                <input type="checkbox" value="SUV" checked onchange="handleSidebarBodyChange()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>SUV</span>
                             </label>
                             <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
-                                <input type="checkbox" value="Sedan" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <input type="checkbox" value="Sedan" checked onchange="handleSidebarBodyChange()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
                                 <span>Sedan</span>
                             </label>
                             <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
-                                <input type="checkbox" value="Coupe" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
-                                <span>Sports Coupe</span>
+                                <input type="checkbox" value="Coupe" checked onchange="handleSidebarBodyChange()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>Coupe</span>
                             </label>
                             <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
-                                <input type="checkbox" value="Pickup Truck" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <input type="checkbox" value="Pickup Truck" checked onchange="handleSidebarBodyChange()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
                                 <span>Pickup Truck</span>
                             </label>
                             <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
-                                <input type="checkbox" value="Hatchback" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <input type="checkbox" value="Hatchback" checked onchange="handleSidebarBodyChange()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
                                 <span>Hatchback</span>
                             </label>
                             <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
-                                <input type="checkbox" value="Electric / Hybrid" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
-                                <span>EV / Hybrid</span>
+                                <input type="checkbox" value="Electric / Hybrid" checked onchange="handleSidebarBodyChange()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>Electric / Hybrid</span>
                             </label>
                         </div>
                     </div>
 
-                    <!-- Fuel Type, Transmission & Drivetrain Toggle Pills -->
+                    <!-- Powertrain & Drivetrain Toggle Pills -->
                     <div class="space-y-2">
                         <label class="text-xs font-medium text-carbon-300 block">Powertrain & Drivetrain</label>
                         <div class="flex flex-wrap gap-1.5" id="spec-pills">
@@ -223,7 +217,7 @@
                 </div>
             </div>
 
-            <!-- Sidebar Bottom Trade-In CTA -->
+            <!-- Sidebar Bottom Upgrade Your Ride Card -->
             <div class="p-4 border-t border-carbon-800/90 bg-carbon-900/50">
                 <div class="bg-gradient-to-br from-carbon-900 to-carbon-800 border border-carbon-700/80 rounded-xl p-3.5">
                     <div class="flex items-center justify-between">
@@ -240,12 +234,12 @@
 
         <!-- MAIN CONTENT AREA -->
         <div class="flex-1 flex flex-col min-w-0">
-            
-            <!-- TOP STICKY HEADER BAR -->
-            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-carbon-200 px-4 sm:px-6 lg:px-8 py-3.5 shadow-2xs">
+
+            <!-- STICKY TOP HEADER BAR -->
+            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-carbon-200 px-4 sm:px-6 lg:px-8 py-3.5 shadow-sm">
                 <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    
-                    <!-- Left: Mobile Sidebar Toggle + Search Bar -->
+
+                    <!-- Left: Mobile Sidebar Toggle + Search Input -->
                     <div class="flex items-center gap-3 flex-1">
                         <button onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-carbon-100 hover:bg-carbon-200 text-carbon-900 border border-carbon-300 transition-colors" aria-label="Open Filters">
                             <i data-lucide="panel-left" class="w-5 h-5"></i>
@@ -253,16 +247,16 @@
 
                         <div class="relative flex-1 max-w-xl">
                             <i data-lucide="search" class="w-4 h-4 text-carbon-400 absolute left-3.5 top-3"></i>
-                            <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search make, model, trim, year (e.g., 911 Carrera, Land Cruiser, M3)..." class="w-full bg-carbon-50 border border-carbon-300 focus:border-crimson-600 focus:bg-white rounded-xl pl-10 pr-4 py-2 text-sm text-carbon-900 placeholder:text-carbon-400 focus:outline-none transition-all">
+                            <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search make, model, trim, year (e.g., 911 Carrera, Land Cruiser, M3)..." class="surface-input w-full bg-carbon-50 border border-carbon-300 focus:border-crimson-600 focus:bg-white rounded-xl pl-10 pr-4 py-2 text-sm text-carbon-900 placeholder:text-carbon-400 focus:outline-none transition-all">
                         </div>
                     </div>
 
-                    <!-- Right: Sort & View Mode Toggle -->
+                    <!-- Right: Sort Dropdown + Grid View vs Compare Split Toggle -->
                     <div class="flex items-center justify-between md:justify-end gap-2.5">
-                        
+
                         <!-- Sort Dropdown -->
                         <div class="relative">
-                            <select id="sort-select" onchange="applyFilters()" class="bg-carbon-50 border border-carbon-300 hover:border-carbon-400 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-medium text-carbon-800 appearance-none focus:outline-none focus:border-crimson-600 cursor-pointer">
+                            <select id="sort-select" onchange="applyFilters()" class="surface-input bg-carbon-50 border border-carbon-300 hover:border-carbon-400 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-medium text-carbon-800 appearance-none focus:outline-none focus:border-crimson-600 cursor-pointer">
                                 <option value="featured">Sort: Featured Showroom</option>
                                 <option value="price-asc">Price: Low to High</option>
                                 <option value="price-desc">Price: High to Low</option>
@@ -272,16 +266,16 @@
                             <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-carbon-500 absolute right-2.5 top-3 pointer-events-none"></i>
                         </div>
 
-                        <!-- Grid vs Compare/Showroom Split View Toggle -->
-                        <div class="inline-flex bg-carbon-200/80 p-1 rounded-xl border border-carbon-300">
-                            <button onclick="setViewMode('grid')" id="btn-view-grid" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-carbon-950 shadow-xs transition-all">
+                        <!-- Grid vs Compare Split View Toggle -->
+                        <div class="surface-sub inline-flex bg-carbon-200/80 p-1 rounded-xl border border-carbon-300">
+                            <button onclick="setViewMode('grid')" id="btn-view-grid" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-carbon-950 shadow-sm transition-all">
                                 <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
                                 <span>Grid View</span>
                             </button>
                             <button onclick="setViewMode('compare')" id="btn-view-compare" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-carbon-600 hover:text-carbon-950 transition-all">
                                 <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>
                                 <span>Compare Split</span>
-                                <span id="compare-count-pill" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-crimson-600 text-white text-[10px]">2</span>
+                                <span id="compare-count-pill" class="ml-0.5 px-1.5 py-0.5 rounded-full bg-crimson-600 text-white text-[10px]">2</span>
                             </button>
                         </div>
 
@@ -291,29 +285,44 @@
 
             <!-- MAIN VIEWPORT -->
             <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-7xl w-full mx-auto">
-                
-                <!-- VIEW 1: BROWSE / SAVED INVENTORY -->
+
+                <!-- VIEW 1: INVENTORY VIEW -->
                 <div id="view-inventory">
-                    <!-- Sub-header Summary & Active Filter Chips -->
+
+                    <!-- TOP "SHOP BY CATEGORY" GRID -->
+                    <section aria-label="Shop by Category" class="mb-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-5 rounded-full bg-crimson-600 inline-block"></span>
+                                <h2 class="text-heading font-display font-bold text-base sm:text-lg text-carbon-950 tracking-tight">Shop by Category</h2>
+                            </div>
+                            <span id="active-category-hint" class="text-muted text-xs text-carbon-500 font-medium">All 70 vehicles • 10 per category</span>
+                        </div>
+                        <div id="category-quick-grid" class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-3">
+                            <!-- Category cards rendered dynamically by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Sub-header Summary & Telemetry -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                         <div>
-                            <div class="flex items-center gap-2.5">
-                                <h1 id="page-heading" class="font-display font-extrabold text-2xl sm:text-3xl text-carbon-950 tracking-tight">Certified & Performance Inventory</h1>
-                                <span id="results-count-pill" class="px-2.5 py-0.5 rounded-full bg-carbon-900 text-white font-semibold text-xs">10 Vehicles</span>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h1 id="page-heading" class="text-heading font-display font-extrabold text-2xl sm:text-3xl text-carbon-950 tracking-tight">Certified & Performance Inventory</h1>
+                                <span id="results-count-pill" class="px-2.5 py-0.5 rounded-full bg-carbon-900 text-white font-semibold text-xs">70 Vehicles</span>
                             </div>
-                            <p id="page-subheading" class="text-sm text-carbon-500 mt-1">160-point inspected vehicles with verified service history, transparent pricing, and instant financing.</p>
+                            <p id="page-subheading" class="text-muted text-sm text-carbon-500 mt-1">160-point inspected vehicles with verified service history, transparent pricing, and instant financing.</p>
                         </div>
 
                         <!-- Quick Showroom Telemetry -->
-                        <div class="flex items-center gap-4 bg-white px-4 py-2.5 rounded-xl border border-carbon-200 shadow-2xs self-start sm:self-auto">
+                        <div class="surface-card flex items-center gap-4 bg-white px-4 py-2.5 rounded-xl border border-carbon-200 shadow-sm self-start sm:self-auto">
                             <div>
-                                <span class="text-[10px] uppercase tracking-wider text-carbon-400 font-semibold block">Avg. Showroom Price</span>
-                                <span id="stat-avg-price" class="font-display font-bold text-base text-carbon-950">$64,850</span>
+                                <span class="text-muted text-[10px] uppercase tracking-wider text-carbon-400 font-semibold block">Avg. Showroom Price</span>
+                                <span id="stat-avg-price" class="text-heading font-display font-bold text-base text-carbon-950">$82,450</span>
                             </div>
-                            <div class="h-7 w-px bg-carbon-200"></div>
+                            <div class="h-7 w-px bg-carbon-200 dark:bg-carbon-700"></div>
                             <div>
-                                <span class="text-[10px] uppercase tracking-wider text-carbon-400 font-semibold block">Avg. Odometer</span>
-                                <span id="stat-avg-mileage" class="font-display font-bold text-base text-cobalt-600">21,400 km</span>
+                                <span class="text-muted text-[10px] uppercase tracking-wider text-carbon-400 font-semibold block">Avg. Odometer</span>
+                                <span id="stat-avg-mileage" class="font-display font-bold text-base text-cobalt-600 dark:text-cobalt-400">11,400 km</span>
                             </div>
                         </div>
                     </div>
@@ -323,13 +332,13 @@
 
                     <!-- Content Container: Supports Grid Mode & Compare Split Mode -->
                     <div id="inventory-layout" class="grid grid-cols-1 gap-6">
-                        
+
                         <!-- Vehicle Cards Grid -->
                         <div id="vehicle-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                             <!-- Cards injected dynamically by JS -->
                         </div>
 
-                        <!-- Side-by-Side Showroom Compare Panel (Shown in Compare Split View) -->
+                        <!-- Side-by-Side Showroom Compare Panel -->
                         <div id="compare-split-panel" class="hidden lg:sticky lg:top-24 h-fit max-h-[calc(100vh-7.5rem)] overflow-y-auto bg-carbon-950 text-white rounded-2xl border border-carbon-800 shadow-xl p-5">
                             <div class="flex items-center justify-between pb-4 border-b border-carbon-800">
                                 <div>
@@ -345,13 +354,13 @@
                         </div>
                     </div>
 
-                    <!-- Empty State (Shown when filters yield 0 results) -->
-                    <div id="empty-state" class="hidden bg-white rounded-2xl border border-carbon-200 p-12 text-center my-6">
-                        <div class="w-14 h-14 rounded-2xl bg-carbon-100 text-carbon-700 flex items-center justify-center mx-auto mb-4">
+                    <!-- Empty State -->
+                    <div id="empty-state" class="surface-card hidden bg-white rounded-2xl border border-carbon-200 p-12 text-center my-6">
+                        <div class="surface-sub w-14 h-14 rounded-2xl bg-carbon-100 text-carbon-700 flex items-center justify-center mx-auto mb-4">
                             <i data-lucide="car" class="w-7 h-7"></i>
                         </div>
-                        <h3 class="font-display font-bold text-xl text-carbon-950">No matching vehicles in stock</h3>
-                        <p class="text-sm text-carbon-500 max-w-md mx-auto mt-1.5">Try increasing your max budget slider, expanding the mileage cap, or clearing powertrain pills.</p>
+                        <h3 class="text-heading font-display font-bold text-xl text-carbon-950">No matching vehicles in stock</h3>
+                        <p class="text-muted text-sm text-carbon-500 max-w-md mx-auto mt-1.5">Try increasing your max budget slider, expanding the mileage cap, or clearing powertrain pills.</p>
                         <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl transition-colors">
                             Reset All Filters
                         </button>
@@ -369,31 +378,31 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <div class="bg-white p-6 rounded-2xl border border-carbon-200 shadow-2xs">
+                        <div class="surface-card bg-white p-6 rounded-2xl border border-carbon-200 shadow-sm">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold uppercase tracking-wider text-cobalt-600">EV & Hybrid Green Tier</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-cobalt-600 dark:text-cobalt-400">EV & Hybrid Green Tier</span>
                                 <span class="px-2.5 py-0.5 rounded-full bg-cobalt-50 text-cobalt-700 text-xs font-bold">3.99% APR</span>
                             </div>
-                            <p class="font-display font-extrabold text-3xl text-carbon-950 mt-2">3.99% <span class="text-sm font-normal text-carbon-500">up to 60 mos</span></p>
-                            <p class="text-xs text-carbon-500 mt-2">Available on all qualifying Hybrid & Full-Electric models with 15% down.</p>
+                            <p class="text-heading font-display font-extrabold text-3xl text-carbon-950 mt-2">3.99% <span class="text-muted text-sm font-normal text-carbon-500">up to 60 mos</span></p>
+                            <p class="text-muted text-xs text-carbon-500 mt-2">Available on all qualifying Hybrid & Full-Electric models with 15% down.</p>
                         </div>
 
-                        <div class="bg-white p-6 rounded-2xl border border-carbon-200 shadow-2xs">
+                        <div class="surface-card bg-white p-6 rounded-2xl border border-carbon-200 shadow-sm">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold uppercase tracking-wider text-crimson-600">Certified Pre-Owned</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-crimson-600 dark:text-crimson-400">Certified Pre-Owned</span>
                                 <span class="px-2.5 py-0.5 rounded-full bg-crimson-50 text-crimson-700 text-xs font-bold">4.99% APR</span>
                             </div>
-                            <p class="font-display font-extrabold text-3xl text-carbon-950 mt-2">4.99% <span class="text-sm font-normal text-carbon-500">up to 72 mos</span></p>
-                            <p class="text-xs text-carbon-500 mt-2">Includes 2-year / 40,000 km Apex Powertrain Protection Warranty.</p>
+                            <p class="text-heading font-display font-extrabold text-3xl text-carbon-950 mt-2">4.99% <span class="text-muted text-sm font-normal text-carbon-500">up to 72 mos</span></p>
+                            <p class="text-muted text-xs text-carbon-500 mt-2">Includes 2-year / 40,000 km Apex Powertrain Protection Warranty.</p>
                         </div>
 
-                        <div class="bg-white p-6 rounded-2xl border border-carbon-200 shadow-2xs">
+                        <div class="surface-card bg-white p-6 rounded-2xl border border-carbon-200 shadow-sm">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Trade-In Bonus</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Trade-In Bonus</span>
                                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">+$1,500 Credit</span>
                             </div>
-                            <p class="font-display font-extrabold text-3xl text-carbon-950 mt-2">+$1,500 <span class="text-sm font-normal text-carbon-500">above book</span></p>
-                            <p class="text-xs text-carbon-500 mt-2">Receive an extra $1,500 trade-in equity boost when upgrading in-house.</p>
+                            <p class="text-heading font-display font-extrabold text-3xl text-carbon-950 mt-2">+$1,500 <span class="text-muted text-sm font-normal text-carbon-500">above book</span></p>
+                            <p class="text-muted text-xs text-carbon-500 mt-2">Receive an extra $1,500 trade-in equity boost when upgrading in-house.</p>
                         </div>
                     </div>
                 </div>
@@ -403,14 +412,14 @@
     </div>
 
     <!-- VEHICLE DETAIL INSPECTION MODAL & AUTO LOAN CALCULATOR -->
-    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-xs p-3 sm:p-6">
-        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-4">
-            
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-sm p-3 sm:p-6">
+        <div class="surface-card max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-4">
+
             <!-- Modal Top Image & Gallery Strip -->
             <div class="relative h-64 sm:h-96 bg-carbon-950">
                 <img id="modal-img" src="" alt="Vehicle View" onerror="this.src='https://placehold.co/1200x650/0f172a/ffffff?text=ApexMotors+Showroom'" class="w-full h-full object-cover transition-opacity duration-300">
                 <div class="absolute inset-0 bg-gradient-to-t from-carbon-950/90 via-carbon-950/25 to-transparent"></div>
-                
+
                 <!-- Top Action Buttons -->
                 <div class="absolute top-4 right-4 flex items-center gap-2">
                     <button id="modal-save-btn" onclick="toggleSaveCurrentModal()" class="p-2.5 rounded-full bg-white/95 hover:bg-white text-carbon-900 shadow-md transition-all" title="Save Vehicle">
@@ -422,23 +431,21 @@
                 </div>
 
                 <!-- Thumbnail Angle Selector -->
-                <div id="modal-gallery-thumbs" class="hidden sm:flex items-center gap-2 absolute top-4 left-4 bg-carbon-950/60 backdrop-blur-md p-1.5 rounded-2xl border border-white/15">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="modal-gallery-thumbs" class="hidden sm:flex items-center gap-2 absolute top-4 left-4 bg-carbon-950/60 backdrop-blur-md p-1.5 rounded-2xl border border-white/15"></div>
 
                 <!-- Title & Badges Overlay -->
                 <div class="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
                     <div>
                         <div class="flex flex-wrap items-center gap-2 mb-2">
                             <span id="modal-condition-badge" class="px-3 py-1 rounded-full bg-crimson-600 text-white font-bold text-xs shadow-sm">Certified Pre-Owned</span>
-                            <span id="modal-body-badge" class="px-3 py-1 rounded-full bg-carbon-800/90 border border-carbon-600 text-carbon-100 font-medium text-xs">Sports Coupe</span>
+                            <span id="modal-body-badge" class="px-3 py-1 rounded-full bg-carbon-800/90 border border-carbon-600 text-carbon-100 font-medium text-xs">Coupe</span>
                             <span id="modal-vin" class="px-2.5 py-1 rounded-full bg-black/60 text-carbon-300 font-mono text-[11px]">VIN: WP0AB2A98PS221094</span>
                         </div>
                         <h2 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">2024 Porsche 911 Carrera S</h2>
                         <p id="modal-subtitle" class="text-sm text-carbon-300 flex items-center gap-2 mt-1">
                             <span id="modal-colors">GT Silver Metallic / Black Leather</span>
                             <span>•</span>
-                            <span id="modal-service-badge" class="text-emerald-400 font-medium flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4"></i> Clean 1-Owner History</span>
+                            <span class="text-emerald-400 font-medium flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4"></i> Clean 1-Owner History</span>
                         </p>
                     </div>
                     <div class="sm:text-right bg-carbon-950/75 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/15">
@@ -450,46 +457,46 @@
 
             <!-- Modal Body Two-Column Grid -->
             <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-                
-                <!-- Left 2 Columns: Mechanical Specs, Overview, Auto Financing & Trade-In Calculator -->
+
+                <!-- Left 2 Columns: Specs, Description & Loan Calculator -->
                 <div class="lg:col-span-2 space-y-6">
-                    
-                    <!-- Key Performance & Mechanical Specs Grid -->
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-carbon-50 p-4 rounded-2xl border border-carbon-200">
+
+                    <!-- Key Specs Grid -->
+                    <div class="surface-sub grid grid-cols-2 sm:grid-cols-3 gap-3 bg-carbon-50 p-4 rounded-2xl border border-carbon-200">
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Engine / Powertrain</span>
-                            <span id="modal-spec-engine" class="font-bold text-carbon-950 text-sm">3.0L Twin-Turbo Flat-6</span>
+                            <span class="text-muted text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Engine / Powertrain</span>
+                            <span id="modal-spec-engine" class="text-heading font-bold text-carbon-950 text-sm">3.0L Twin-Turbo Flat-6</span>
                         </div>
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Horsepower</span>
-                            <span id="modal-spec-hp" class="font-bold text-crimson-600 text-sm">443 hp @ 6,500 rpm</span>
+                            <span class="text-muted text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Horsepower</span>
+                            <span id="modal-spec-hp" class="font-bold text-crimson-600 dark:text-crimson-400 text-sm">443 hp</span>
                         </div>
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">0–100 km/h (0–60)</span>
-                            <span id="modal-spec-accel" class="font-bold text-carbon-950 text-sm">3.5 sec</span>
+                            <span class="text-muted text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">0–100 km/h</span>
+                            <span id="modal-spec-accel" class="text-heading font-bold text-carbon-950 text-sm">3.5 sec</span>
                         </div>
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Odometer</span>
-                            <span id="modal-spec-mileage" class="font-bold text-carbon-950 text-sm">8,420 km</span>
+                            <span class="text-muted text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Odometer</span>
+                            <span id="modal-spec-mileage" class="text-heading font-bold text-carbon-950 text-sm">8,420 km</span>
                         </div>
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Transmission & Drive</span>
-                            <span id="modal-spec-trans" class="font-bold text-carbon-950 text-sm">8-Speed PDK • RWD</span>
+                            <span class="text-muted text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Transmission & Drive</span>
+                            <span id="modal-spec-trans" class="text-heading font-bold text-carbon-950 text-sm">Automatic • RWD</span>
                         </div>
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Fuel Economy</span>
-                            <span id="modal-spec-mpg" class="font-bold text-carbon-950 text-sm">9.4 L/100km (25 MPG)</span>
+                            <span class="text-muted text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Fuel / Range</span>
+                            <span id="modal-spec-mpg" class="text-heading font-bold text-carbon-950 text-sm">9.4 L/100km</span>
                         </div>
                     </div>
 
                     <!-- Dealer Inspection Notes -->
                     <div>
-                        <h3 class="font-display font-bold text-lg text-carbon-950 mb-1.5">Showroom Inspection & Equipment</h3>
-                        <p id="modal-desc" class="text-sm text-carbon-600 leading-relaxed"></p>
+                        <h3 class="text-heading font-display font-bold text-lg text-carbon-950 mb-1.5">Showroom Inspection & Equipment</h3>
+                        <p id="modal-desc" class="text-muted text-sm text-carbon-600 leading-relaxed"></p>
                         <div id="modal-features" class="flex flex-wrap gap-2 mt-3"></div>
                     </div>
 
-                    <!-- Interactive Auto Financing & Trade-In Calculator -->
+                    <!-- Interactive Auto Loan & Trade-In Calculator -->
                     <div class="bg-carbon-950 text-white rounded-2xl p-5 border border-carbon-800 shadow-lg">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-carbon-800">
                             <div class="flex items-center gap-2.5">
@@ -521,7 +528,7 @@
                             <div>
                                 <div class="flex justify-between text-xs mb-1.5">
                                     <label for="calc-tradein" class="text-carbon-300 font-medium">Trade-In Credit ($)</label>
-                                    <span class="text-emerald-400 text-[11px]">Reduces financed principal</span>
+                                    <span class="text-emerald-400 text-[11px]">Reduces principal</span>
                                 </div>
                                 <div class="relative">
                                     <span class="absolute left-3 top-2 text-xs text-carbon-400">$</span>
@@ -560,41 +567,30 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Schedule Test Drive / Request Carfax Form -->
-                <div class="bg-carbon-50 border border-carbon-200 rounded-2xl p-5 flex flex-col justify-between">
+                <!-- Right Column: Schedule Test Drive Form -->
+                <div class="surface-sub bg-carbon-50 border border-carbon-200 rounded-2xl p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center gap-3 pb-4 border-b border-carbon-200">
+                        <div class="flex items-center gap-3 pb-4 border-b border-carbon-200 dark:border-carbon-700">
                             <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/100x100/1e293b/ffffff?text=Advisor'" alt="Sales Advisor" class="w-12 h-12 rounded-full object-cover border-2 border-crimson-500">
                             <div>
-                                <span class="text-[10px] uppercase tracking-wider font-bold text-crimson-600 block">Performance & Fleet Specialist</span>
-                                <h4 class="font-display font-bold text-base text-carbon-950">Elena Rostova</h4>
-                                <span class="text-xs text-carbon-500">Direct Showroom Concierge</span>
+                                <span class="text-[10px] uppercase tracking-wider font-bold text-crimson-600 dark:text-crimson-400 block">Performance & Fleet Specialist</span>
+                                <h4 class="text-heading font-display font-bold text-base text-carbon-950">Elena Rostova</h4>
+                                <span class="text-muted text-xs text-carbon-500">Direct Showroom Concierge</span>
                             </div>
                         </div>
 
                         <form onsubmit="handleTestDriveSubmit(event)" class="mt-4 space-y-3">
-                            <h5 class="font-bold text-sm text-carbon-950">Schedule Test Drive or Request Quote</h5>
-                            
-                            <div>
-                                <input type="text" required placeholder="Your Full Name" class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
-                            </div>
-                            <div>
-                                <input type="email" required placeholder="Email Address" class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
-                            </div>
-                            <div>
-                                <input type="tel" placeholder="Mobile Phone (SMS Confirmation)" class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
-                            </div>
-                            <div>
-                                <select class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm text-carbon-800 focus:outline-none focus:border-crimson-600">
-                                    <option value="testdrive">Book Showroom / VIP Test Drive</option>
-                                    <option value="carfax">Download Full Carfax & Service Report</option>
-                                    <option value="quote">Request Out-The-Door Cash / Finance Quote</option>
-                                    <option value="video">Request Live 4K Walkaround Video</option>
-                                </select>
-                            </div>
-                            <div>
-                                <textarea rows="2" placeholder="Preferred date/time or trade-in vehicle details..." class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-crimson-600"></textarea>
-                            </div>
+                            <h5 class="text-heading font-bold text-sm text-carbon-950">Schedule Test Drive or Request Quote</h5>
+                            <input type="text" required placeholder="Your Full Name" class="surface-input w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            <input type="email" required placeholder="Email Address" class="surface-input w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            <input type="tel" placeholder="Mobile Phone (SMS Confirmation)" class="surface-input w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            <select class="surface-input w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm text-carbon-800 focus:outline-none focus:border-crimson-600">
+                                <option value="testdrive">Book Showroom / VIP Test Drive</option>
+                                <option value="carfax">Download Full Carfax & Service Report</option>
+                                <option value="quote">Request Out-The-Door Cash / Finance Quote</option>
+                                <option value="video">Request Live 4K Walkaround Video</option>
+                            </select>
+                            <textarea rows="2" placeholder="Preferred date/time or trade-in vehicle details..." class="surface-input w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-crimson-600"></textarea>
 
                             <button type="submit" class="w-full py-3 px-4 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
                                 <i data-lucide="calendar-check" class="w-4 h-4"></i>
@@ -603,8 +599,8 @@
                         </form>
                     </div>
 
-                    <div class="mt-4 pt-3 border-t border-carbon-200 flex items-center justify-center gap-2 text-[11px] text-carbon-500">
-                        <i data-lucide="shield" class="w-3.5 h-3.5 text-cobalt-600"></i>
+                    <div class="text-muted mt-4 pt-3 border-t border-carbon-200 dark:border-carbon-700 flex items-center justify-center gap-2 text-[11px] text-carbon-500">
+                        <i data-lucide="shield" class="w-3.5 h-3.5 text-cobalt-600 dark:text-cobalt-400"></i>
                         <span>7-Day / 500 km Money-Back Exchange Guarantee</span>
                     </div>
                 </div>
@@ -613,8 +609,8 @@
     </div>
 
     <!-- SELL / TRADE-IN YOUR CAR MODAL -->
-    <div id="sell-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-xs p-3 sm:p-6">
-        <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-8">
+    <div id="sell-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-sm p-3 sm:p-6">
+        <div class="surface-card max-w-xl mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-8">
             <div class="bg-carbon-950 text-white px-6 py-5 flex items-center justify-between">
                 <div>
                     <span class="text-[11px] uppercase tracking-widest text-crimson-400 font-bold">Apex Exchange Portal</span>
@@ -628,54 +624,46 @@
             <form onsubmit="handleNewVehicleSubmit(event)" class="p-6 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Model Year</label>
-                        <input type="number" id="sell-year" min="2005" max="2026" value="2023" required class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Model Year</label>
+                        <input type="number" id="sell-year" min="2005" max="2026" value="2024" required class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Make</label>
-                        <select id="sell-make" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
-                            <option value="Toyota">Toyota</option>
-                            <option value="BMW">BMW</option>
-                            <option value="Mercedes-Benz">Mercedes-Benz</option>
-                            <option value="Porsche">Porsche</option>
-                            <option value="Audi">Audi</option>
-                            <option value="Ford">Ford</option>
-                            <option value="Land Rover">Land Rover</option>
-                            <option value="Subaru">Subaru</option>
-                        </select>
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Make</label>
+                        <input type="text" id="sell-make" value="Porsche" required class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Model & Trim</label>
-                        <input type="text" id="sell-model" required placeholder="e.g., GR Supra 3.0" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Model & Trim</label>
+                        <input type="text" id="sell-model" required placeholder="e.g., Macan GTS" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Mileage (km)</label>
-                        <input type="number" id="sell-mileage" min="0" step="100" required placeholder="18500" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Mileage (km)</label>
+                        <input type="number" id="sell-mileage" min="0" step="100" required placeholder="12500" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Asking Price ($)</label>
-                        <input type="number" id="sell-price" min="2000" step="100" required placeholder="48900" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Asking Price ($)</label>
+                        <input type="number" id="sell-price" min="2000" step="100" required placeholder="78900" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Body Style</label>
-                        <select id="sell-body" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Category</label>
+                        <select id="sell-category" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                             <option value="SUV">SUV</option>
                             <option value="Sedan">Sedan</option>
-                            <option value="Coupe">Coupe</option>
+                            <option value="Luxury">Luxury</option>
                             <option value="Pickup Truck">Pickup Truck</option>
-                            <option value="Hatchback">Hatchback</option>
+                            <option value="Coupe">Coupe</option>
                             <option value="Electric / Hybrid">Electric / Hybrid</option>
+                            <option value="Hatchback">Hatchback</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Fuel Type</label>
-                        <select id="sell-fuel" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Fuel Type</label>
+                        <select id="sell-fuel" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                             <option value="Petrol">Petrol</option>
                             <option value="Diesel">Diesel</option>
                             <option value="Hybrid">Hybrid</option>
@@ -683,15 +671,15 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Transmission</label>
-                        <select id="sell-trans" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Transmission</label>
+                        <select id="sell-trans" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                             <option value="Automatic">Automatic</option>
                             <option value="Manual">Manual</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Drivetrain</label>
-                        <select id="sell-drive" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                        <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Drivetrain</label>
+                        <select id="sell-drive" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
                             <option value="AWD/4WD">AWD / 4WD</option>
                             <option value="RWD">RWD</option>
                             <option value="FWD">FWD</option>
@@ -700,12 +688,12 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Condition & Package Notes</label>
-                    <textarea id="sell-desc" rows="3" required placeholder="Mention service history, factory packages, tire tread, or aftermarket upgrades..." class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-crimson-600"></textarea>
+                    <label class="text-muted block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Condition & Package Notes</label>
+                    <textarea id="sell-desc" rows="3" required placeholder="Mention service history, factory packages, tire tread, or upgrades..." class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-crimson-600"></textarea>
                 </div>
 
                 <div class="pt-2 flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeSellModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-carbon-600 hover:bg-carbon-100">Cancel</button>
+                    <button type="button" onclick="closeSellModal()" class="text-muted px-4 py-2.5 rounded-xl text-sm font-medium text-carbon-600 hover:bg-carbon-100">Cancel</button>
                     <button type="submit" class="px-6 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition-colors">
                         Publish to Showroom
                     </button>
@@ -715,8 +703,8 @@
     </div>
 
     <!-- CONTACT SALES ADVISOR MODAL -->
-    <div id="contact-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-xs p-3 sm:p-6">
-        <div class="max-w-md mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-12">
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-sm p-3 sm:p-6">
+        <div class="surface-card max-w-md mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-12">
             <div class="bg-carbon-950 text-white px-6 py-5 flex items-center justify-between">
                 <div>
                     <h3 class="font-display font-bold text-lg">Speak With a Sales Advisor</h3>
@@ -727,22 +715,25 @@
                 </button>
             </div>
             <form onsubmit="handleContactSubmit(event)" class="p-6 space-y-4">
-                <input type="text" required placeholder="Your Full Name" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm">
-                <input type="email" required placeholder="Email Address" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm">
-                <textarea rows="3" required placeholder="Which model, trim, or financing option can we assist you with?" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+                <input type="text" required placeholder="Your Full Name" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm">
+                <input type="email" required placeholder="Email Address" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm">
+                <textarea rows="3" required placeholder="Which model, trim, or financing option can we assist you with?" class="surface-input w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
                 <button type="submit" class="w-full py-3 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm rounded-xl">Connect With Advisor</button>
             </form>
         </div>
     </div>
 
-    <!-- Social links: replace each href with your own page or number -->
+    <!-- Social Links -->
     <nav id="social-links" aria-label="Social media">
         <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" style="background:#25D366"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
         <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" style="background:#0866FF"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
         <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" title="X" style="background:#000000"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" style="background:#E4405F"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
     </nav>
+
+    <!-- Theme Toggle Button -->
     <button type="button" id="theme-toggle"></button>
+
     <script src="script.js"></script>
 </body>
 </html>
