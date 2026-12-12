@@ -1,1625 +1,740 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haven Auto | Certified Car Sales Portal</title>
-
-<!-- FontAwesome Icons -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Cambria', 'Segoe UI', sans-serif;
-}
-
-body{
-    background:#f4f7f6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-.topbar{
-    background:#0f2c59;
-    color:#fff;
-    padding:15px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo{
-    font-size:24px;
-    font-weight:bold;
-    cursor: pointer;
-    user-select: none;
-    color: #e67e22;
-}
-
-.logo span {
-    color: #fff;
-}
-
-.nav{
-    display:flex;
-    gap:15px;
-    align-items: center;
-}
-
-.nav a{
-    color:#fff;
-    text-decoration:none;
-    font-size:14px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    transition:0.3s;
-    padding: 6px 12px;
-    border-radius: 4px;
-}
-
-.nav a:hover, .nav a.active-nav{
-    color:#fff;
-    background: #e67e22;
-}
-
-.cart-icon-btn {
-    background: #e67e22;
-    color: #fff;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.container{
-    display:flex;
-    gap:25px;
-    padding:30px;
-    flex: 1;
-}
-
-.sidebar{
-    width:280px;
-    background:#fff;
-    padding:20px;
-    border-radius:10px;
-    height:fit-content;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
-
-.sidebar h3{
-    margin-bottom:15px;
-    color: #0f2c59;
-    border-bottom: 2px solid #f0f0f0;
-    padding-bottom: 8px;
-}
-
-.filter-group{
-    margin-bottom:15px;
-}
-
-.filter-group label{
-    display:block;
-    margin-bottom:6px;
-    font-size:13px;
-    font-weight: bold;
-    color: #444;
-}
-
-.filter-group input,
-.filter-group select{
-    width:100%;
-    padding:10px;
-    border:1px solid #ddd;
-    border-radius:6px;
-    font-size: 13px;
-}
-
-.price-inputs {
-    display: flex;
-    gap: 8px;
-}
-
-.apply-btn, .clear-btn{
-    width:100%;
-    background:#0f2c59;
-    color:#fff;
-    border:none;
-    padding:12px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-    margin-bottom: 8px;
-    transition: 0.3s;
-}
-
-.clear-btn { background: #666; }
-.apply-btn:hover{ background:#e67e22; }
-.clear-btn:hover{ background:#444; }
-
-.content{ flex:1; }
-
-.search-bar{
-    background:#fff;
-    padding:18px;
-    border-radius:10px;
-    display:flex;
-    gap:15px;
-    margin-bottom:25px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
-
-.search-bar input{
-    flex:1;
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:6px;
-}
-
-.search-btn{
-    background:#e67e22;
-    color:#fff;
-    border:none;
-    padding:12px 25px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.item-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:20px;
-}
-
-.item-card{
-    background:#fff;
-    border-radius:10px;
-    overflow:hidden;
-    box-shadow:0 2px 12px rgba(0,0,0,0.08);
-    transition:0.3s;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-}
-
-.item-card:hover{ transform:translateY(-5px); }
-
-.item-image{
-    width:100%;
-    height:210px;
-    object-fit:cover;
-}
-
-.type-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: #27ae60;
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: bold;
-    z-index: 5;
-    text-transform: uppercase;
-}
-
-.brand-badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: rgba(15, 44, 89, 0.85);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: bold;
-    z-index: 5;
-}
-
-.card-body{
-    padding:18px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.item-title{
-    font-size:16px;
-    font-weight:bold;
-    margin-bottom:6px;
-    color: #111;
-}
-
-.location-text {
-    color: #666;
-    font-size: 13px;
-    margin-bottom: 10px;
-}
-
-.stars {
-    color: #f39c12;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-.item-info{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-    font-size:12px;
-    color:#666;
-    margin-bottom:15px;
-    background: #fdfdfd;
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #f0f0f0;
-}
-
-.card-buttons{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap:8px;
-    margin-top: auto;
-}
-
-.view-btn, .add-cart-btn{
-    border:none;
-    padding:9px 5px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-    font-size: 12px;
-    text-align: center;
-}
-
-.add-cart-btn { background: #27ae60; color: #fff; }
-.view-btn{ background:#e67e22; color:#fff; }
-.add-cart-btn:hover, .view-btn:hover{ opacity:0.9; }
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.8);
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:999;
-    padding:20px;
-}
-
-.modal-content{
-    background:#fff;
-    width:100%;
-    max-width:850px;
-    border-radius:10px;
-    overflow:hidden;
-    position:relative;
-    max-height:95vh;
-    overflow-y:auto;
-}
-
-.close-modal{
-    position:absolute;
-    top:15px;
-    right:15px;
-    width:35px;
-    height:35px;
-    border:none;
-    border-radius:50%;
-    background:#0f2c59;
-    color:#fff;
-    cursor:pointer;
-    z-index:10;
-}
-
-.modal-gallery{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
-    padding:20px;
-}
-
-.main-image img{
-    width:100%;
-    height:300px;
-    object-fit:cover;
-    border-radius:10px;
-}
-
-.related-section {
-    padding: 20px;
-    background: #f9f9f9;
-    border-top: 1px solid #eee;
-}
-
-.related-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.related-card {
-    background: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    text-align: center;
-    cursor: pointer;
-}
-
-.related-card img {
-    width: 100%;
-    height: 110px;
-    object-fit: cover;
-    border-radius: 6px;
-}
-
-.payment-methods {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.payment-method-card {
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    padding: 12px;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.payment-method-card.active {
-    border-color: #e67e22;
-    background: #fdf5ed;
-}
-
-.admin-sidebar-menu {
-    list-style: none;
-    margin-top: 10px;
-}
-
-.admin-sidebar-menu li {
-    padding: 12px 15px;
-    margin-bottom: 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    color: #333;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: 0.2s;
-}
-
-.admin-sidebar-menu li:hover, .admin-sidebar-menu li.active-admin-tab {
-    background: #e67e22;
-    color: #fff;
-}
-
-.admin-panel-card {
-    background: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    min-height: 400px;
-}
-
-.admin-panel-card h2 {
-    margin-bottom: 20px;
-    border-bottom: 2px solid #efefef;
-    padding-bottom: 10px;
-    color: #111;
-}
-
-.admin-data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-.admin-data-table th, .admin-data-table td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-}
-
-.admin-data-table th {
-    background: #f9f9f9;
-    font-weight: bold;
-}
-
-.status-badge {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.status-success { background: #e6f4ea; color: #137333; }
-.status-pending { background: #ffeec2; color: #b06000; }
-
-.action-btn {
-    border: none;
-    padding: 6px 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    margin-right: 4px;
-}
-.btn-edit { background: #2980b9; color: #fff; }
-.btn-delete { background: #c0392b; color: #fff; }
-
-.page-section {
-    background: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    margin-bottom: 20px;
-}
-
-.floating-social-container {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 1000;
-}
-
-.floating-btn {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
-    font-size: 22px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    text-decoration: none;
-}
-
-.floating-btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
-}
-
-.btn-whatsapp { background-color: #25d366; }
-.btn-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
-.btn-facebook { background-color: #1877f2; }
-.btn-x { background-color: #000000; }
-
-footer {
-    background: #0f2c59;
-    color: #fff;
-    margin-top: auto;
-    padding: 40px 40px 20px 40px;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.footer-section h4 {
-    font-size: 16px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    color: #e67e22;
-}
-
-.footer-section p, .footer-section ul li a {
-    font-size: 14px;
-    color: #bbb;
-    text-decoration: none;
-    line-height: 1.6;
-}
-
-.footer-section ul { list-style: none; }
-
-.footer-bottom {
-    text-align: center;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid #1a3f7a;
-    font-size: 13px;
-    color: #888;
-}
-
-@media(max-width:900px){
-    .container{ flex-direction:column; }
-    .sidebar{ width:100%; }
-    .search-bar{ flex-direction:column; }
-    .modal-gallery{ grid-template-columns:1fr; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexMotors | Performance, Luxury & Certified Automotive Marketplace</title>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="bg-carbon-100 text-carbon-800 font-sans antialiased selection:bg-crimson-600 selection:text-white">
 
-<div class="topbar">
-    <div class="logo" id="mainLogo" title="Click for Dealership Portal Login">HAVEN <span>CAR SALES</span></div>
-    <div class="nav" id="mainNavbar">
-        <a href="#" class="active-nav" onclick="showPage('all', this)"><i class="fa fa-car"></i> All Cars</a>
-        <a href="#" onclick="showPage('suv', this)"><i class="fa fa-truck-monster"></i> SUVs</a>
-        <a href="#" onclick="showPage('sedan', this)"><i class="fa fa-car-side"></i> Sedans</a>
-        <a href="#" onclick="showPage('truck', this)"><i class="fa fa-truck-pickup"></i> Trucks</a>
-        <a href="#" onclick="showPage('luxury', this)"><i class="fa fa-gem"></i> Luxury Cars</a>
-        <a href="#" onclick="showPage('contact', this)"><i class="fa fa-headset"></i> Sales Desk</a>
-        <button class="cart-icon-btn" onclick="openCartModal()">
-            <i class="fa fa-heart"></i> Saved Cars (<span id="cartCount">0</span>)
-        </button>
-    </div>
-</div>
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<div class="container" id="publicContainer">
-    
-    <div class="sidebar" id="mainFilterSidebar">
-        <h3><i class="fa fa-filter"></i> Search Filters</h3>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-carbon-950/60 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
 
-        <div class="filter-group">
-            <label>Model / Keyword</label>
-            <input type="text" id="filterKeyword" placeholder="e.g. Prado, C200, V8">
+    <div class="flex min-h-screen relative">
+        
+        <!-- LEFT SIDEBAR -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 bg-carbon-950 text-carbon-100 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 border-r border-carbon-800/80 shadow-2xl lg:shadow-none">
+            
+            <!-- Brand Logo Header -->
+            <div class="p-6 border-b border-carbon-800/90 flex items-center justify-between">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchNav('browse')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-500 to-crimson-700 flex items-center justify-center text-white shadow-lg shadow-crimson-600/30">
+                        <i data-lucide="gauge" class="w-6 h-6 stroke-[2.2]"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">ApexMotors</span>
+                        <span class="text-[11px] uppercase tracking-widest text-carbon-400 font-semibold mt-1 block">Showroom & Exchange</span>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-carbon-400 hover:text-white hover:bg-carbon-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Sidebar Content -->
+            <div class="flex-1 overflow-y-auto px-5 py-5 space-y-6">
+                
+                <!-- Quick Navigation Links -->
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-carbon-400 px-2 mb-2">Showroom Navigation</p>
+                    <nav class="space-y-1">
+                        <button onclick="switchNav('browse')" id="nav-browse" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium bg-carbon-800 text-white shadow-xs transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="car-front" class="w-4 h-4 text-crimson-500"></i>
+                                Browse Inventory
+                            </span>
+                            <span id="nav-total-badge" class="text-xs bg-carbon-950 text-carbon-200 px-2 py-0.5 rounded-full font-semibold">10</span>
+                        </button>
+
+                        <button onclick="switchNav('saved')" id="nav-saved" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-carbon-300 hover:bg-carbon-900 hover:text-white transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+                                Saved Vehicles
+                            </span>
+                            <span id="nav-saved-badge" class="text-xs bg-carbon-800 text-crimson-400 px-2 py-0.5 rounded-full font-semibold">0</span>
+                        </button>
+
+                        <button onclick="openSellModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-carbon-300 hover:bg-carbon-900 hover:text-white transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-emerald-400"></i>
+                                Sell / Trade-In Car
+                            </span>
+                            <span class="text-[10px] uppercase tracking-wider bg-crimson-500/20 text-crimson-400 border border-crimson-500/30 px-1.5 py-0.5 rounded font-semibold">Offer</span>
+                        </button>
+
+                        <button onclick="switchNav('financing')" id="nav-financing" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-carbon-300 hover:bg-carbon-900 hover:text-white transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="percent" class="w-4 h-4 text-cobalt-400"></i>
+                                Financing & Deals
+                            </span>
+                        </button>
+
+                        <button onclick="openContactModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-carbon-300 hover:bg-carbon-900 hover:text-white transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="headset" class="w-4 h-4 text-carbon-400"></i>
+                                Contact Sales Advisor
+                            </span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Divider -->
+                <div class="border-t border-carbon-800/90"></div>
+
+                <!-- Interactive Automotive Filters -->
+                <div id="sidebar-filters-panel" class="space-y-5">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-carbon-300 flex items-center gap-1.5">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-crimson-500"></i>
+                            Vehicle Filters
+                        </span>
+                        <button onclick="resetFilters()" class="text-xs text-crimson-400 hover:text-crimson-300 underline underline-offset-2 font-medium">
+                            Reset Filters
+                        </button>
+                    </div>
+
+                    <!-- Make / Brand Dropdown -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-medium text-carbon-300 block">Make / Manufacturer</label>
+                        <div class="relative">
+                            <select id="filter-make" onchange="applyFilters()" class="w-full bg-carbon-900 border border-carbon-700 text-white text-sm rounded-xl px-3.5 py-2.5 appearance-none focus:outline-none focus:border-crimson-500 transition-colors">
+                                <option value="all">All Makes & Brands</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                <option value="Porsche">Porsche</option>
+                                <option value="Audi">Audi</option>
+                                <option value="Ford">Ford</option>
+                                <option value="Land Rover">Land Rover</option>
+                                <option value="Subaru">Subaru</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-carbon-400 absolute right-3 top-3 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Max Price Slider & Min/Max Inputs -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <label class="font-medium text-carbon-300">Max Budget</label>
+                            <span id="price-slider-display" class="text-crimson-400 font-semibold">Any Price</span>
+                        </div>
+                        <input type="range" id="filter-price-slider" min="20000" max="160000" step="5000" value="160000" oninput="syncPriceSlider(this.value)" class="w-full accent-crimson-600 bg-carbon-800 h-1.5 rounded-lg cursor-pointer">
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-xs text-carbon-400">$</span>
+                                <input type="number" id="filter-min-price" placeholder="Min" onchange="applyFilters()" class="w-full bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl pl-6 pr-2 py-2 focus:outline-none focus:border-crimson-500 placeholder:text-carbon-500">
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-xs text-carbon-400">$</span>
+                                <input type="number" id="filter-max-price" placeholder="Max" onchange="syncMaxPriceInput(this.value)" class="w-full bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl pl-6 pr-2 py-2 focus:outline-none focus:border-crimson-500 placeholder:text-carbon-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Max Mileage Slider -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs">
+                            <label class="font-medium text-carbon-300">Max Mileage</label>
+                            <span id="mileage-display" class="text-cobalt-400 font-semibold">Up to 150,000 km</span>
+                        </div>
+                        <input type="range" id="filter-mileage" min="5000" max="150000" step="5000" value="150000" oninput="updateMileageLabel(this.value); applyFilters();" class="w-full accent-cobalt-500 bg-carbon-800 h-1.5 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-carbon-500">
+                            <span>5k km</span>
+                            <span>50k km</span>
+                            <span>100k km</span>
+                            <span>150k km</span>
+                        </div>
+                    </div>
+
+                    <!-- Year Range Selector -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-medium text-carbon-300 block">Model Year Range</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="filter-min-year" onchange="applyFilters()" class="bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-crimson-500">
+                                <option value="2018">From 2018</option>
+                                <option value="2020">From 2020</option>
+                                <option value="2022">From 2022</option>
+                                <option value="2024">From 2024</option>
+                                <option value="2025">2025 & Newer</option>
+                            </select>
+                            <select id="filter-max-year" onchange="applyFilters()" class="bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-crimson-500">
+                                <option value="2026" selected>To 2026</option>
+                                <option value="2025">To 2025</option>
+                                <option value="2024">To 2024</option>
+                                <option value="2022">To 2022</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Body Style Checkboxes -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-carbon-300 block">Body Style</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="SUV" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>SUV / 4x4</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Sedan" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>Sedan</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Coupe" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>Sports Coupe</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Pickup Truck" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>Pickup Truck</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Hatchback" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>Hatchback</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-xs text-carbon-200 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Electric / Hybrid" checked onchange="applyFilters()" class="body-type-cb rounded border-carbon-600 bg-carbon-900 text-crimson-600 focus:ring-crimson-500">
+                                <span>EV / Hybrid</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Fuel Type, Transmission & Drivetrain Toggle Pills -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-carbon-300 block">Powertrain & Drivetrain</label>
+                        <div class="flex flex-wrap gap-1.5" id="spec-pills">
+                            <button type="button" onclick="toggleSpecPill(this, 'Petrol')" class="spec-pill text-xs px-2.5 py-1.5 rounded-lg border border-carbon-700 bg-carbon-900 text-carbon-300 hover:border-crimson-500 transition-all">Petrol</button>
+                            <button type="button" onclick="toggleSpecPill(this, 'Diesel')" class="spec-pill text-xs px-2.5 py-1.5 rounded-lg border border-carbon-700 bg-carbon-900 text-carbon-300 hover:border-crimson-500 transition-all">Diesel</button>
+                            <button type="button" onclick="toggleSpecPill(this, 'Hybrid')" class="spec-pill text-xs px-2.5 py-1.5 rounded-lg border border-carbon-700 bg-carbon-900 text-carbon-300 hover:border-crimson-500 transition-all">Hybrid</button>
+                            <button type="button" onclick="toggleSpecPill(this, 'Electric')" class="spec-pill text-xs px-2.5 py-1.5 rounded-lg border border-carbon-700 bg-carbon-900 text-carbon-300 hover:border-crimson-500 transition-all">Electric</button>
+                            <button type="button" onclick="toggleSpecPill(this, 'Automatic')" class="spec-pill text-xs px-2.5 py-1.5 rounded-lg border border-carbon-700 bg-carbon-900 text-carbon-300 hover:border-crimson-500 transition-all">Automatic</button>
+                            <button type="button" onclick="toggleSpecPill(this, 'Manual')" class="spec-pill text-xs px-2.5 py-1.5 rounded-lg border border-carbon-700 bg-carbon-900 text-carbon-300 hover:border-crimson-500 transition-all">Manual</button>
+                            <button type="button" onclick="toggleSpecPill(this, 'AWD/4WD')" class="spec-pill text-xs px-2.5 py-1.5 rounded-lg border border-carbon-700 bg-carbon-900 text-carbon-300 hover:border-crimson-500 transition-all">AWD / 4WD</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Bottom Trade-In CTA -->
+            <div class="p-4 border-t border-carbon-800/90 bg-carbon-900/50">
+                <div class="bg-gradient-to-br from-carbon-900 to-carbon-800 border border-carbon-700/80 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-bold text-white">Upgrade Your Ride</p>
+                        <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">Instant Valuation</span>
+                    </div>
+                    <p class="text-[11px] text-carbon-400 mt-1">Get a firm cash or trade-in offer in minutes.</p>
+                    <button onclick="openSellModal()" class="mt-2.5 w-full py-2 px-3 bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-xs rounded-lg transition-colors shadow-sm">
+                        Value / List Your Car
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="flex-1 flex flex-col min-w-0">
+            
+            <!-- TOP STICKY HEADER BAR -->
+            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-carbon-200 px-4 sm:px-6 lg:px-8 py-3.5 shadow-2xs">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    
+                    <!-- Left: Mobile Sidebar Toggle + Search Bar -->
+                    <div class="flex items-center gap-3 flex-1">
+                        <button onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-carbon-100 hover:bg-carbon-200 text-carbon-900 border border-carbon-300 transition-colors" aria-label="Open Filters">
+                            <i data-lucide="panel-left" class="w-5 h-5"></i>
+                        </button>
+
+                        <div class="relative flex-1 max-w-xl">
+                            <i data-lucide="search" class="w-4 h-4 text-carbon-400 absolute left-3.5 top-3"></i>
+                            <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search make, model, trim, year (e.g., 911 Carrera, Land Cruiser, M3)..." class="w-full bg-carbon-50 border border-carbon-300 focus:border-crimson-600 focus:bg-white rounded-xl pl-10 pr-4 py-2 text-sm text-carbon-900 placeholder:text-carbon-400 focus:outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Right: Sort & View Mode Toggle -->
+                    <div class="flex items-center justify-between md:justify-end gap-2.5">
+                        
+                        <!-- Sort Dropdown -->
+                        <div class="relative">
+                            <select id="sort-select" onchange="applyFilters()" class="bg-carbon-50 border border-carbon-300 hover:border-carbon-400 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-medium text-carbon-800 appearance-none focus:outline-none focus:border-crimson-600 cursor-pointer">
+                                <option value="featured">Sort: Featured Showroom</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="mileage-asc">Mileage: Lowest First</option>
+                                <option value="year-desc">Year: Newest First</option>
+                            </select>
+                            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-carbon-500 absolute right-2.5 top-3 pointer-events-none"></i>
+                        </div>
+
+                        <!-- Grid vs Compare/Showroom Split View Toggle -->
+                        <div class="inline-flex bg-carbon-200/80 p-1 rounded-xl border border-carbon-300">
+                            <button onclick="setViewMode('grid')" id="btn-view-grid" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-carbon-950 shadow-xs transition-all">
+                                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                                <span>Grid View</span>
+                            </button>
+                            <button onclick="setViewMode('compare')" id="btn-view-compare" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-carbon-600 hover:text-carbon-950 transition-all">
+                                <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>
+                                <span>Compare Split</span>
+                                <span id="compare-count-pill" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-crimson-600 text-white text-[10px]">2</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN VIEWPORT -->
+            <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-7xl w-full mx-auto">
+                
+                <!-- VIEW 1: BROWSE / SAVED INVENTORY -->
+                <div id="view-inventory">
+                    <!-- Sub-header Summary & Active Filter Chips -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h1 id="page-heading" class="font-display font-extrabold text-2xl sm:text-3xl text-carbon-950 tracking-tight">Certified & Performance Inventory</h1>
+                                <span id="results-count-pill" class="px-2.5 py-0.5 rounded-full bg-carbon-900 text-white font-semibold text-xs">10 Vehicles</span>
+                            </div>
+                            <p id="page-subheading" class="text-sm text-carbon-500 mt-1">160-point inspected vehicles with verified service history, transparent pricing, and instant financing.</p>
+                        </div>
+
+                        <!-- Quick Showroom Telemetry -->
+                        <div class="flex items-center gap-4 bg-white px-4 py-2.5 rounded-xl border border-carbon-200 shadow-2xs self-start sm:self-auto">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider text-carbon-400 font-semibold block">Avg. Showroom Price</span>
+                                <span id="stat-avg-price" class="font-display font-bold text-base text-carbon-950">$64,850</span>
+                            </div>
+                            <div class="h-7 w-px bg-carbon-200"></div>
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider text-carbon-400 font-semibold block">Avg. Odometer</span>
+                                <span id="stat-avg-mileage" class="font-display font-bold text-base text-cobalt-600">21,400 km</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Filter Chips Strip -->
+                    <div id="active-filter-chips" class="flex flex-wrap items-center gap-2 mb-5 empty:hidden"></div>
+
+                    <!-- Content Container: Supports Grid Mode & Compare Split Mode -->
+                    <div id="inventory-layout" class="grid grid-cols-1 gap-6">
+                        
+                        <!-- Vehicle Cards Grid -->
+                        <div id="vehicle-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                            <!-- Cards injected dynamically by JS -->
+                        </div>
+
+                        <!-- Side-by-Side Showroom Compare Panel (Shown in Compare Split View) -->
+                        <div id="compare-split-panel" class="hidden lg:sticky lg:top-24 h-fit max-h-[calc(100vh-7.5rem)] overflow-y-auto bg-carbon-950 text-white rounded-2xl border border-carbon-800 shadow-xl p-5">
+                            <div class="flex items-center justify-between pb-4 border-b border-carbon-800">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-widest text-crimson-400 font-bold block">Showroom Bay</span>
+                                    <h2 class="font-display font-bold text-lg text-white">Side-by-Side Spec Comparison</h2>
+                                </div>
+                                <button onclick="clearCompare()" class="text-xs text-carbon-400 hover:text-white underline underline-offset-2">Clear All</button>
+                            </div>
+
+                            <div id="compare-content" class="mt-4">
+                                <!-- Comparison table injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State (Shown when filters yield 0 results) -->
+                    <div id="empty-state" class="hidden bg-white rounded-2xl border border-carbon-200 p-12 text-center my-6">
+                        <div class="w-14 h-14 rounded-2xl bg-carbon-100 text-carbon-700 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="car" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-carbon-950">No matching vehicles in stock</h3>
+                        <p class="text-sm text-carbon-500 max-w-md mx-auto mt-1.5">Try increasing your max budget slider, expanding the mileage cap, or clearing powertrain pills.</p>
+                        <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl transition-colors">
+                            Reset All Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: FINANCING & DEALS TAB -->
+                <div id="view-financing" class="hidden space-y-6">
+                    <div class="bg-gradient-to-r from-carbon-950 via-carbon-900 to-carbon-950 text-white rounded-2xl p-6 sm:p-8 border border-carbon-800 relative overflow-hidden">
+                        <div class="relative z-10 max-w-2xl">
+                            <span class="text-xs font-bold uppercase tracking-widest text-crimson-400">Apex Financial Services</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Tailored Auto Financing & Seasonal APR Offers</h2>
+                            <p class="text-carbon-300 text-sm mt-2 leading-relaxed">Pre-qualify with zero impact on your credit score. Competitive rates across Certified Pre-Owned, Hybrid/EV, and exotic performance vehicles.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="bg-white p-6 rounded-2xl border border-carbon-200 shadow-2xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cobalt-600">EV & Hybrid Green Tier</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-cobalt-50 text-cobalt-700 text-xs font-bold">3.99% APR</span>
+                            </div>
+                            <p class="font-display font-extrabold text-3xl text-carbon-950 mt-2">3.99% <span class="text-sm font-normal text-carbon-500">up to 60 mos</span></p>
+                            <p class="text-xs text-carbon-500 mt-2">Available on all qualifying Hybrid & Full-Electric models with 15% down.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-carbon-200 shadow-2xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-crimson-600">Certified Pre-Owned</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-crimson-50 text-crimson-700 text-xs font-bold">4.99% APR</span>
+                            </div>
+                            <p class="font-display font-extrabold text-3xl text-carbon-950 mt-2">4.99% <span class="text-sm font-normal text-carbon-500">up to 72 mos</span></p>
+                            <p class="text-xs text-carbon-500 mt-2">Includes 2-year / 40,000 km Apex Powertrain Protection Warranty.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-carbon-200 shadow-2xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Trade-In Bonus</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">+$1,500 Credit</span>
+                            </div>
+                            <p class="font-display font-extrabold text-3xl text-carbon-950 mt-2">+$1,500 <span class="text-sm font-normal text-carbon-500">above book</span></p>
+                            <p class="text-xs text-carbon-500 mt-2">Receive an extra $1,500 trade-in equity boost when upgrading in-house.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
         </div>
+    </div>
 
-        <div class="filter-group">
-    <label>Car Brand / Make</label>
-    <select id="filterBrand">
-        <option value="All">All Brands</option>
-        <option value="Toyota">Toyota</option>
-        <option value="Mercedes-Benz">Mercedes-Benz</option>
-        <option value="BMW">BMW</option>
-        <option value="Subaru">Subaru</option>
-        <option value="Ford">Ford</option>
-        <option value="Mazda">Mazda</option>
-        <option value="Nissan">Nissan</option>
-        <option value="Honda">Honda</option>
-        <option value="Audi">Audi</option>
-        <option value="Volkswagen">Volkswagen</option>
-        <option value="Hyundai">Hyundai</option>
-        <option value="Kia">Kia</option>
-        <option value="Mitsubishi">Mitsubishi</option>
-        <option value="Lexus">Lexus</option>
-        <option value="Land Rover">Land Rover</option>
-        <option value="Chevrolet">Chevrolet</option>
-        <option value="Suzuki">Suzuki</option>
-        <option value="Peugeot">Peugeot</option>
-        <option value="Isuzu">Isuzu</option>
-        <option value="Volvo">Volvo</option>
-    </select>
-</div>
+    <!-- VEHICLE DETAIL INSPECTION MODAL & AUTO LOAN CALCULATOR -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-xs p-3 sm:p-6">
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-4">
+            
+            <!-- Modal Top Image & Gallery Strip -->
+            <div class="relative h-64 sm:h-96 bg-carbon-950">
+                <img id="modal-img" src="" alt="Vehicle View" onerror="this.src='https://placehold.co/1200x650/0f172a/ffffff?text=ApexMotors+Showroom'" class="w-full h-full object-cover transition-opacity duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-carbon-950/90 via-carbon-950/25 to-transparent"></div>
+                
+                <!-- Top Action Buttons -->
+                <div class="absolute top-4 right-4 flex items-center gap-2">
+                    <button id="modal-save-btn" onclick="toggleSaveCurrentModal()" class="p-2.5 rounded-full bg-white/95 hover:bg-white text-carbon-900 shadow-md transition-all" title="Save Vehicle">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="closeDetailModal()" class="p-2.5 rounded-full bg-carbon-950/70 hover:bg-carbon-950 text-white backdrop-blur-md transition-all" title="Close">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
 
-       <div class="filter-group">
-    <label>Body Category</label>
-    <select id="filterCategory">
-        <option value="All">All Categories</option>
-        <option value="SUV">SUV</option>
-        <option value="Sedan">Sedan</option>
-        <option value="Truck">Truck / Pickup</option>
-        <option value="Luxury">Luxury / Coupe</option>
-        <option value="Hatchback">Hatchback</option>
-        <option value="Station Wagon">Station Wagon</option>
-        <option value="Van / Minivan">Van / Minivan</option>
-        <option value="Convertible">Convertible</option>
-        <option value="Crossover">Crossover</option>
-        <option value="Commercial / Bus">Commercial / Bus</option>
-    </select>
-</div>
-        <div class="filter-group">
-            <label>Price Range (KSh)</label>
-            <div class="price-inputs">
-                <input type="number" id="filterMinPrice" placeholder="Min">
-                <input type="number" id="filterMaxPrice" placeholder="Max">
+                <!-- Thumbnail Angle Selector -->
+                <div id="modal-gallery-thumbs" class="hidden sm:flex items-center gap-2 absolute top-4 left-4 bg-carbon-950/60 backdrop-blur-md p-1.5 rounded-2xl border border-white/15">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Title & Badges Overlay -->
+                <div class="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span id="modal-condition-badge" class="px-3 py-1 rounded-full bg-crimson-600 text-white font-bold text-xs shadow-sm">Certified Pre-Owned</span>
+                            <span id="modal-body-badge" class="px-3 py-1 rounded-full bg-carbon-800/90 border border-carbon-600 text-carbon-100 font-medium text-xs">Sports Coupe</span>
+                            <span id="modal-vin" class="px-2.5 py-1 rounded-full bg-black/60 text-carbon-300 font-mono text-[11px]">VIN: WP0AB2A98PS221094</span>
+                        </div>
+                        <h2 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">2024 Porsche 911 Carrera S</h2>
+                        <p id="modal-subtitle" class="text-sm text-carbon-300 flex items-center gap-2 mt-1">
+                            <span id="modal-colors">GT Silver Metallic / Black Leather</span>
+                            <span>•</span>
+                            <span id="modal-service-badge" class="text-emerald-400 font-medium flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4"></i> Clean 1-Owner History</span>
+                        </p>
+                    </div>
+                    <div class="sm:text-right bg-carbon-950/75 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/15">
+                        <span id="modal-price" class="font-display font-extrabold text-2xl sm:text-3xl text-white block">$134,900</span>
+                        <span id="modal-est-mo" class="text-xs text-cobalt-400 font-semibold">Est. $1,845/mo w/ 20% down</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body Two-Column Grid -->
+            <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left 2 Columns: Mechanical Specs, Overview, Auto Financing & Trade-In Calculator -->
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <!-- Key Performance & Mechanical Specs Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-carbon-50 p-4 rounded-2xl border border-carbon-200">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Engine / Powertrain</span>
+                            <span id="modal-spec-engine" class="font-bold text-carbon-950 text-sm">3.0L Twin-Turbo Flat-6</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Horsepower</span>
+                            <span id="modal-spec-hp" class="font-bold text-crimson-600 text-sm">443 hp @ 6,500 rpm</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">0–100 km/h (0–60)</span>
+                            <span id="modal-spec-accel" class="font-bold text-carbon-950 text-sm">3.5 sec</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Odometer</span>
+                            <span id="modal-spec-mileage" class="font-bold text-carbon-950 text-sm">8,420 km</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Transmission & Drive</span>
+                            <span id="modal-spec-trans" class="font-bold text-carbon-950 text-sm">8-Speed PDK • RWD</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-carbon-400 font-semibold block">Fuel Economy</span>
+                            <span id="modal-spec-mpg" class="font-bold text-carbon-950 text-sm">9.4 L/100km (25 MPG)</span>
+                        </div>
+                    </div>
+
+                    <!-- Dealer Inspection Notes -->
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-carbon-950 mb-1.5">Showroom Inspection & Equipment</h3>
+                        <p id="modal-desc" class="text-sm text-carbon-600 leading-relaxed"></p>
+                        <div id="modal-features" class="flex flex-wrap gap-2 mt-3"></div>
+                    </div>
+
+                    <!-- Interactive Auto Financing & Trade-In Calculator -->
+                    <div class="bg-carbon-950 text-white rounded-2xl p-5 border border-carbon-800 shadow-lg">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-carbon-800">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-crimson-600 text-white flex items-center justify-center">
+                                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-base text-white">Auto Loan & Trade-In Calculator</h4>
+                                    <p class="text-xs text-carbon-400">Customize down payment, trade-in credit & APR term</p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right">
+                                <span class="text-[11px] text-carbon-400 block">Estimated Monthly</span>
+                                <span id="calc-monthly-output" class="font-display font-extrabold text-2xl text-cobalt-400">$1,845/mo</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                            <!-- Down Payment Slider -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="text-carbon-300 font-medium">Down Payment</span>
+                                    <span id="calc-down-label" class="font-bold text-white">20% ($26,980)</span>
+                                </div>
+                                <input type="range" id="calc-down" min="0" max="60" step="5" value="20" oninput="recalculateAutoLoan()" class="w-full accent-crimson-500 cursor-pointer">
+                            </div>
+
+                            <!-- Trade-In Value Input -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <label for="calc-tradein" class="text-carbon-300 font-medium">Trade-In Credit ($)</label>
+                                    <span class="text-emerald-400 text-[11px]">Reduces financed principal</span>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-2 text-xs text-carbon-400">$</span>
+                                    <input type="number" id="calc-tradein" min="0" step="500" value="0" oninput="recalculateAutoLoan()" class="w-full bg-carbon-900 border border-carbon-700 text-white text-xs rounded-xl pl-6 pr-3 py-2 focus:outline-none focus:border-cobalt-400">
+                                </div>
+                            </div>
+
+                            <!-- Interest Rate APR Slider -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="text-carbon-300 font-medium">Interest Rate (APR)</span>
+                                    <span id="calc-rate-label" class="font-bold text-white">4.99%</span>
+                                </div>
+                                <input type="range" id="calc-rate" min="1.99" max="11.99" step="0.25" value="4.99" oninput="recalculateAutoLoan()" class="w-full accent-cobalt-500 cursor-pointer">
+                            </div>
+
+                            <!-- Loan Term Selector -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="text-carbon-300 font-medium">Loan Term</span>
+                                    <span id="calc-term-label" class="font-bold text-white">60 Months</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1.5" id="term-buttons">
+                                    <button type="button" onclick="setLoanTerm(36, this)" class="term-btn py-1.5 rounded-lg text-xs font-semibold bg-carbon-900 border border-carbon-700 text-carbon-300 hover:border-white">36m</button>
+                                    <button type="button" onclick="setLoanTerm(48, this)" class="term-btn py-1.5 rounded-lg text-xs font-semibold bg-carbon-900 border border-carbon-700 text-carbon-300 hover:border-white">48m</button>
+                                    <button type="button" onclick="setLoanTerm(60, this)" class="term-btn py-1.5 rounded-lg text-xs font-semibold bg-cobalt-600 border border-cobalt-500 text-white">60m</button>
+                                    <button type="button" onclick="setLoanTerm(72, this)" class="term-btn py-1.5 rounded-lg text-xs font-semibold bg-carbon-900 border border-carbon-700 text-carbon-300 hover:border-white">72m</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-carbon-800/80 flex flex-wrap justify-between text-xs text-carbon-400">
+                            <span>Net Amount Financed: <strong id="calc-principal-output" class="text-white">$107,920</strong></span>
+                            <span>Includes $495 Dealer Doc Fee • Taxes est. at registration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Schedule Test Drive / Request Carfax Form -->
+                <div class="bg-carbon-50 border border-carbon-200 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 pb-4 border-b border-carbon-200">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/100x100/1e293b/ffffff?text=Advisor'" alt="Sales Advisor" class="w-12 h-12 rounded-full object-cover border-2 border-crimson-500">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider font-bold text-crimson-600 block">Performance & Fleet Specialist</span>
+                                <h4 class="font-display font-bold text-base text-carbon-950">Elena Rostova</h4>
+                                <span class="text-xs text-carbon-500">Direct Showroom Concierge</span>
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleTestDriveSubmit(event)" class="mt-4 space-y-3">
+                            <h5 class="font-bold text-sm text-carbon-950">Schedule Test Drive or Request Quote</h5>
+                            
+                            <div>
+                                <input type="text" required placeholder="Your Full Name" class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            </div>
+                            <div>
+                                <input type="email" required placeholder="Email Address" class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            </div>
+                            <div>
+                                <input type="tel" placeholder="Mobile Phone (SMS Confirmation)" class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            </div>
+                            <div>
+                                <select class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm text-carbon-800 focus:outline-none focus:border-crimson-600">
+                                    <option value="testdrive">Book Showroom / VIP Test Drive</option>
+                                    <option value="carfax">Download Full Carfax & Service Report</option>
+                                    <option value="quote">Request Out-The-Door Cash / Finance Quote</option>
+                                    <option value="video">Request Live 4K Walkaround Video</option>
+                                </select>
+                            </div>
+                            <div>
+                                <textarea rows="2" placeholder="Preferred date/time or trade-in vehicle details..." class="w-full bg-white border border-carbon-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-crimson-600"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 px-4 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                                <span>Confirm Showroom Request</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-carbon-200 flex items-center justify-center gap-2 text-[11px] text-carbon-500">
+                        <i data-lucide="shield" class="w-3.5 h-3.5 text-cobalt-600"></i>
+                        <span>7-Day / 500 km Money-Back Exchange Guarantee</span>
+                    </div>
+                </div>
             </div>
         </div>
-
-        <div class="filter-group">
-            <label>Minimum Model Year</label>
-            <select id="filterYear">
-                <option value="All">Any Year</option>
-                <option value="2018">2018+</option>
-                <option value="2020">2020+</option>
-                <option value="2022">2022+</option>
-            </select>
-        </div>
-
-        <div class="filter-group">
-            <label><input type="checkbox" id="filterInStockOnly"> In-Stock Showroom Cars Only</label>
-        </div>
-
-        <button class="apply-btn" onclick="applyFilters()">Filter Cars</button>
-        <button class="clear-btn" onclick="resetFilters()">Reset Filters</button>
     </div>
 
-    <div class="content">
-        <div class="search-bar" id="topSearchSection">
-            <input type="text" id="topSearchBar" placeholder="Search car make, model, transmission, fuel type, or engine capacity...">
-            <button class="search-btn" onclick="topSearch()">Search Inventory</button>
-        </div>
+    <!-- SELL / TRADE-IN YOUR CAR MODAL -->
+    <div id="sell-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-xs p-3 sm:p-6">
+        <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-8">
+            <div class="bg-carbon-950 text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-crimson-400 font-bold">Apex Exchange Portal</span>
+                    <h3 class="font-display font-extrabold text-xl">List or Trade In Your Vehicle</h3>
+                </div>
+                <button onclick="closeSellModal()" class="p-2 rounded-full bg-carbon-900 hover:bg-carbon-800 text-carbon-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
 
-        <div id="catalogSection">
-            <h2 id="pageSectionTitle" style="margin-bottom:15px; color:#0f2c59;">Available Vehicles For Sale</h2>
-            <div class="item-grid" id="itemGrid"></div>
-        </div>
+            <form onsubmit="handleNewVehicleSubmit(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Model Year</label>
+                        <input type="number" id="sell-year" min="2005" max="2026" value="2023" required class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Make</label>
+                        <select id="sell-make" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            <option value="Toyota">Toyota</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Mercedes-Benz">Mercedes-Benz</option>
+                            <option value="Porsche">Porsche</option>
+                            <option value="Audi">Audi</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Land Rover">Land Rover</option>
+                            <option value="Subaru">Subaru</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Model & Trim</label>
+                        <input type="text" id="sell-model" required placeholder="e.g., GR Supra 3.0" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                    </div>
+                </div>
 
-        <div id="contactSection" class="page-section" style="display:none;">
-            <h2><i class="fa fa-headset"></i> Contact Car Sales Specialist</h2>
-            <p style="margin-bottom:20px; color:#666;">Schedule private showroom viewings, request vehicle history reports, or discuss asset financing.</p>
-            
-            <form onsubmit="event.preventDefault(); alert('Inquiry sent! A dedicated sales executive will contact you shortly.');" style="display:grid; gap:15px; max-width:600px;">
-                <input type="text" placeholder="Your Full Name" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <input type="email" placeholder="Email Address" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <input type="tel" placeholder="Phone Number" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <textarea rows="5" placeholder="Specify vehicle model, preferred budget, or financing inquiries..." required style="padding:12px; border:1px solid #ddd; border-radius:6px;"></textarea>
-                <button type="submit" class="apply-btn">Submit Inquiry</button>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Mileage (km)</label>
+                        <input type="number" id="sell-mileage" min="0" step="100" required placeholder="18500" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Asking Price ($)</label>
+                        <input type="number" id="sell-price" min="2000" step="100" required placeholder="48900" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Body Style</label>
+                        <select id="sell-body" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            <option value="SUV">SUV</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="Coupe">Coupe</option>
+                            <option value="Pickup Truck">Pickup Truck</option>
+                            <option value="Hatchback">Hatchback</option>
+                            <option value="Electric / Hybrid">Electric / Hybrid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Fuel Type</label>
+                        <select id="sell-fuel" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="Electric">Electric</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Transmission</label>
+                        <select id="sell-trans" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            <option value="Automatic">Automatic</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Drivetrain</label>
+                        <select id="sell-drive" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson-600">
+                            <option value="AWD/4WD">AWD / 4WD</option>
+                            <option value="RWD">RWD</option>
+                            <option value="FWD">FWD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-carbon-500 mb-1">Condition & Package Notes</label>
+                    <textarea id="sell-desc" rows="3" required placeholder="Mention service history, factory packages, tire tread, or aftermarket upgrades..." class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-crimson-600"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeSellModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-carbon-600 hover:bg-carbon-100">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition-colors">
+                        Publish to Showroom
+                    </button>
+                </div>
             </form>
         </div>
     </div>
-</div>
 
-<div class="container" id="adminContainer" style="display: none;">
-    <div class="sidebar">
-        <h3>Dealership Admin</h3>
-        <ul class="admin-sidebar-menu">
-            <li class="active-admin-tab" onclick="switchAdminTab('revenue')"><i class="fa fa-chart-line"></i> Total Car Revenue</li>
-            <li onclick="switchAdminTab('invoice')"><i class="fa fa-file-invoice-dollar"></i> Car Sales Contracts</li>
-            <li onclick="switchAdminTab('commission')"><i class="fa fa-percentage"></i> Rep Commissions</li>
-            <li onclick="switchAdminTab('products')"><i class="fa fa-car-side"></i> Vehicle Inventory</li>
-            <li onclick="switchAdminTab('settings')"><i class="fa fa-users"></i> Sales Team</li>
-        </ul>
-    </div>
-    
-    <div class="content">
-        <div id="panel-revenue" class="admin-panel-card">
-            <h2>Car Sales Financial Summary</h2>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
-                <div style="background:#f4f4f4; padding:20px; border-radius:8px;">
-                    <p style="color:#666; font-size:14px;">Gross Car Sales Revenue</p>
-                    <h3 id="revenueGrossSales" style="font-size:24px; margin-top:5px; color:#0f2c59;">KSh 0</h3>
-                </div>
-                <div style="background:#f4f4f4; padding:20px; border-radius:8px;">
-                    <p style="color:#666; font-size:14px;">Sales Rep Commissions Paid</p>
-                    <h3 id="revenueCommissionsPaid" style="font-size:24px; margin-top:5px; color:#e67e22;">KSh 0</h3>
-                </div>
-            </div>
-        </div>
-
-        <div id="panel-invoice" class="admin-panel-card" style="display: none;">
-            <h2>Car Sales Contracts & Orders</h2>
-            <button class="apply-btn" style="width: auto; padding: 10px 20px; margin-bottom:15px;" onclick="openInvoiceModal()">+ New Car Sale Contract</button>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Sale ID</th><th>Buyer Name</th><th>Car Title</th><th>Sales Rep</th><th>Total Price</th><th>Status</th><th>Actions</th></tr>
-                </thead>
-                <tbody id="adminInvoiceTableBody"></tbody>
-            </table>
-        </div>
-
-        <div id="panel-commission" class="admin-panel-card" style="display: none;">
-            <h2>Sales Executive Commissions</h2>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Rep Name</th><th>Role</th><th>Total Sales Volume</th><th>Comm Rate</th><th>Earned Commission</th></tr>
-                </thead>
-                <tbody id="adminCommissionTableBody"></tbody>
-            </table>
-        </div>
-
-        <div id="panel-products" class="admin-panel-card" style="display: none;">
-            <h2>Showroom Car Inventory & Discount Pricing</h2>
-            <button class="apply-btn" style="width: auto; padding: 10px 20px; margin-bottom:15px;" onclick="openAddProductModal()">+ Add New Car Listing</button>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Car Model</th><th>Brand</th><th>Category</th><th>Base Price</th><th>Discount %</th><th>Final Price</th><th>Status</th><th>Action</th></tr>
-                </thead>
-                <tbody id="adminProductsTableBody"></tbody>
-            </table>
-        </div>
-
-        <div id="panel-settings" class="admin-panel-card" style="display: none;">
-            <h2>Sales Representatives Roster</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+    <!-- CONTACT SALES ADVISOR MODAL -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-carbon-950/75 backdrop-blur-xs p-3 sm:p-6">
+        <div class="max-w-md mx-auto bg-white rounded-3xl shadow-2xl border border-carbon-200 overflow-hidden my-12">
+            <div class="bg-carbon-950 text-white px-6 py-5 flex items-center justify-between">
                 <div>
-                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#e67e22;">Register Sales Executive</h3>
-                    <form id="addEmployeeForm" style="display: grid; gap: 12px; background: #f9f9f9; padding: 20px; border-radius: 8px;">
-                        <input type="text" id="empName" placeholder="Full Name" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <input type="email" id="empEmail" placeholder="Email Address" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <select id="empRole" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                            <option value="Senior Sales Executive">Senior Sales Executive</option>
-                            <option value="Vehicle Sales Agent">Vehicle Sales Agent</option>
-                        </select>
-                        <input type="number" id="empCommRate" min="0" max="100" value="2.5" step="0.1" placeholder="Comm Rate %" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <button type="submit" class="apply-btn">Save Representative</button>
-                    </form>
+                    <h3 class="font-display font-bold text-lg">Speak With a Sales Advisor</h3>
+                    <p class="text-xs text-carbon-400">Custom Sourcing, Fleet Leasing & Enclosed Delivery</p>
                 </div>
-                <div>
-                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#e67e22;">Active Sales Staff</h3>
-                    <table class="admin-data-table">
-                        <thead><tr><th>Name</th><th>Role</th><th>Comm Rate</th></tr></thead>
-                        <tbody id="adminEmployeesTableBody"></tbody>
-                    </table>
-                </div>
+                <button onclick="closeContactModal()" class="p-1.5 rounded-full bg-carbon-900 text-carbon-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
+            <form onsubmit="handleContactSubmit(event)" class="p-6 space-y-4">
+                <input type="text" required placeholder="Your Full Name" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm">
+                <input type="email" required placeholder="Email Address" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm">
+                <textarea rows="3" required placeholder="Which model, trim, or financing option can we assist you with?" class="w-full bg-carbon-50 border border-carbon-300 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+                <button type="submit" class="w-full py-3 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm rounded-xl">Connect With Advisor</button>
+            </form>
         </div>
     </div>
-</div>
 
-<div class="modal" id="adminLoginModal">
-    <div class="modal-content" style="max-width: 400px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('adminLoginModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 20px; text-align: center;">Dealership Portal Login</h3>
-        <form id="adminLoginForm" style="display: grid; gap: 15px;">
-            <input type="email" id="adminEmail" placeholder="Agent Email" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-            <input type="password" id="adminPassword" placeholder="Password" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Login</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="invoiceModal">
-    <div class="modal-content" style="max-width: 500px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('invoiceModal')"><i class="fa fa-times"></i></button>
-        <h3 id="invoiceModalTitle" style="margin-bottom: 20px; text-align: center;">Create Car Sale Contract</h3>
-        <form id="invoiceForm" style="display: grid; gap: 12px;">
-            <input type="hidden" id="invId">
-            <input type="text" id="invCustomer" placeholder="Buyer Name" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="text" id="invProduct" placeholder="Vehicle Name & Specification" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="invSalesRep" style="padding:10px; border:1px solid #ddd; border-radius:6px;"></select>
-            <input type="number" id="invAmount" placeholder="Sale Price (KSh)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="invStatus" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="Paid">Fully Paid / Delivered</option>
-                <option value="Pending">Deposit Received / Pending Balance</option>
-            </select>
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Save Contract</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="discountModal">
-    <div class="modal-content" style="max-width: 400px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('discountModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 15px; text-align: center;">Set Vehicle Price Discount</h3>
-        <form id="discountForm" style="display: grid; gap: 12px;">
-            <input type="hidden" id="discProdId">
-            <div id="discProdNameDisplay" style="font-weight: bold; text-align: center; color: #0f2c59; margin-bottom: 5px;"></div>
-            <label style="font-size: 13px; font-weight: bold;">Discount Percentage (%)</label>
-            <input type="number" id="discValue" min="0" max="100" value="0" placeholder="e.g. 5 for 5% price drop" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Apply Discount</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="itemModal">
-    <div class="modal-content">
-        <button class="close-modal" onclick="closeModal('itemModal')"><i class="fa fa-times"></i></button>
-        <div class="modal-gallery">
-            <div class="main-image"><img id="modalMainImage" src=""></div>
-            <div>
-                <h2 id="modalTitle"></h2>
-                <div class="location-text" id="modalLocation"></div>
-                <div class="stars" id="modalStars"></div>
-                <div id="modalPriceBox" style="margin: 10px 0;"></div>
-                <div class="item-info" id="modalItemInfo"></div>
-                
-                <form style="display:grid; gap:8px; margin-top:15px;" onsubmit="event.preventDefault(); alert('Test drive booking received! A sales specialist will prepare the vehicle.'); closeModal('itemModal');">
-                    <h4 style="font-size:14px;">Schedule Test Drive</h4>
-                    <input type="text" placeholder="Your Full Name" required style="padding:8px; border:1px solid #ddd; border-radius:4px;">
-                    <input type="email" placeholder="Email Address" required style="padding:8px; border:1px solid #ddd; border-radius:4px;">
-                    <input type="date" required style="padding:8px; border:1px solid #ddd; border-radius:4px;">
-
-                    <button type="submit" class="apply-btn" style="margin-top:5px;">Book Test Drive</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="related-section">
-            <h3><i class="fa fa-car-side"></i> Similar Vehicles For Sale</h3>
-            <div class="related-grid" id="relatedGrid"></div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="cartModal">
-    <div class="modal-content" style="max-width: 600px; padding: 25px;">
-        <button class="close-modal" onclick="closeModal('cartModal')"><i class="fa fa-times"></i></button>
-        <h2><i class="fa fa-heart"></i> Saved Cars & Showroom Reservation</h2>
-        
-        <div id="cartItemsList" style="margin:20px 0; max-height:200px; overflow-y:auto;"></div>
-        <div style="font-size:18px; font-weight:bold; text-align:right; margin-bottom:15px;">
-            Holding Deposit (2%): <span id="cartTotalPrice" style="color:#e67e22;">KSh 0</span>
-        </div>
-
-        <h3 style="font-size:15px; margin-bottom:8px;">Select Deposit Payment Method:</h3>
-        <div class="payment-methods">
-            <div class="payment-method-card active" id="payMpesa" onclick="selectPayment('mpesa')">
-                <i class="fa fa-mobile-alt fa-2x" style="color:#27ae60;"></i>
-                <div style="font-size:12px; margin-top:5px;">M-Pesa Express</div>
-            </div>
-            <div class="payment-method-card" id="payCard" onclick="selectPayment('card')">
-                <i class="fa fa-credit-card fa-2x" style="color:#2980b9;"></i>
-                <div style="font-size:12px; margin-top:5px;">Bank Transfer / Card</div>
-            </div>
-            <div class="payment-method-card" id="payCod" onclick="selectPayment('cod')">
-                <i class="fa fa-handshake fa-2x" style="color:#f39c12;"></i>
-                <div style="font-size:12px; margin-top:5px;">Pay at Showroom</div>
-            </div>
-        </div>
-        <form onsubmit="processPayment(event)" style="display:grid; gap:10px;">
-            <div id="mpesaFields">
-                <input type="tel" id="mpesaPhone" placeholder="M-Pesa Phone Number (07XX XXX XXX)" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px;">
-            </div>
-            <div id="cardFields" style="display:none; gap:8px;">
-                <input type="text" placeholder="Cardholder Name" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <input type="text" placeholder="Card Number" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            </div>
-            <button type="submit" class="apply-btn" style="background:#27ae60; font-size:16px;">Place Holding Reservation</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="addProductModal">
-    <div class="modal-content" style="max-width: 500px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('addProductModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 20px; text-align: center;">Add New Car Listing</h3>
-        <form id="addProductForm" style="display: grid; gap: 12px;">
-            <input type="text" id="addProdName" placeholder="Car Model Title (e.g. Land Cruiser Prado TX)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="addProdBrand" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-    <option value="Toyota">Toyota</option>
-    <option value="Mercedes-Benz">Mercedes-Benz</option>
-    <option value="BMW">BMW</option>
-    <option value="Subaru">Subaru</option>
-    <option value="Ford">Ford</option>
-    <option value="Mazda">Mazda</option>
-    <option value="Nissan">Nissan</option>
-    <option value="Honda">Honda</option>
-    <option value="Audi">Audi</option>
-    <option value="Volkswagen">Volkswagen</option>
-    <option value="Hyundai">Hyundai</option>
-    <option value="Kia">Kia</option>
-    <option value="Mitsubishi">Mitsubishi</option>
-    <option value="Lexus">Lexus</option>
-    <option value="Land Rover">Land Rover</option>
-    <option value="Chevrolet">Chevrolet</option>
-    <option value="Suzuki">Suzuki</option>
-    <option value="Peugeot">Peugeot</option>
-    <option value="Isuzu">Isuzu</option>
-    <option value="Volvo">Volvo</option>
-    <option value="Other">Other Brand</option>
-</select>
-
-<select id="addProdCat" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-    <option value="SUV">SUV</option>
-    <option value="Sedan">Sedan</option>
-    <option value="Truck">Truck / Pickup</option>
-    <option value="Luxury">Luxury / Coupe</option>
-    <option value="Hatchback">Hatchback</option>
-    <option value="Station Wagon">Station Wagon</option>
-    <option value="Van / Minivan">Van / Minivan</option>
-    <option value="Convertible">Convertible</option>
-    <option value="Crossover">Crossover</option>
-    <option value="Commercial / Bus">Commercial / Bus</option>
-</select>
-            <input type="text" id="addProdLoc" placeholder="Showroom Location (e.g. Westlands Branch)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="number" id="addProdPrice" placeholder="Price (KSh)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="number" id="addProdYear" placeholder="Model Year (e.g. 2021)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="number" id="addProdDiscount" min="0" max="100" value="0" placeholder="Discount % (Optional)" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="url" id="addProdImage" placeholder="Image URL" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Publish Car Listing</button>
-        </form>
-    </div>
-</div>
-
-<div class="floating-social-container">
-    <a href="https://wa.me/254700000000?text=Hello%20Haven%20Auto,%20I%20want%20to%20inquire%20about%20a%20car%20for%20sale." target="_blank" class="floating-btn btn-whatsapp" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-    <a href="https://instagram.com" target="_blank" class="floating-btn btn-instagram" title="Follow on Instagram"><i class="fa-brands fa-instagram"></i></a>
-    <a href="https://facebook.com" target="_blank" class="floating-btn btn-facebook" title="Follow on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-    <a href="https://x.com" target="_blank" class="floating-btn btn-x" title="Follow on X"><i class="fa-brands fa-x-twitter"></i></a>
-</div>
-
-<footer>
-    <div class="footer-content">
-        <div class="footer-section">
-            <h4>Haven Auto Sales</h4>
-            <p>Premier automotive dealership offering certified pre-owned cars, luxury models, and reliable vehicles for sale with full inspection guarantees.</p>
-        </div>
-        <div class="footer-section">
-            <h4>Car Categories</h4>
-            <ul>
-                <li><a href="#" onclick="showPage('suv')">SUVs</a></li>
-                <li><a href="#" onclick="showPage('sedan')">Sedans</a></li>
-                <li><a href="#" onclick="showPage('truck')">Pickups & Trucks</a></li>
-                <li><a href="#" onclick="showPage('luxury')">Luxury Vehicles</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h4>Showroom Desk</h4>
-            <p><i class="fa fa-phone"></i> +254 (0) 700 111 222</p>
-            <p><i class="fa fa-envelope"></i> sales@havenauto.com</p>
-        </div>
-    </div>
-    <div class="footer-bottom">&copy; 2026 Haven Auto Sales Dealership. All Rights Reserved.</div>
-</footer>
-
-<script>
-const products = [
-    { id: 1, name: "2021 Toyota Land Cruiser Prado TX", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 6800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 2, name: "2022 Mercedes-Benz C200 AMG", brand: "Mercedes-Benz", category: "Luxury", location: "Karen Auto Hub", year: 2022, rating: 5, basePrice: 7200000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 3, name: "2020 Subaru Forester 2.0i Eyesight", brand: "Subaru", category: "SUV", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 3200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 4, name: "2023 Ford Ranger Wildtrak 4x4", brand: "Ford", category: "Truck", location: "Nakuru Showroom", year: 2023, rating: 5, basePrice: 5900000, discount: 8, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 5, name: "2022 BMW 4 Series Gran Coupe", brand: "BMW", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 6500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 6, name: "2019 Mazda CX-5 Executive", brand: "Mazda", category: "SUV", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 3100000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 7, name: "2021 Toyota RAV4 Limited", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 4200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 8, name: "2022 Lexus RX 350", brand: "Lexus", category: "Luxury", location: "Karen Auto Hub", year: 2022, rating: 5, basePrice: 8500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 9, name: "2020 Volkswagen Tiguan Highline", brand: "Volkswagen", category: "SUV", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 3600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 10, name: "2023 Toyota Hilux Revo", brand: "Toyota", category: "Truck", location: "Nakuru Showroom", year: 2023, rating: 5, basePrice: 5500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 11, name: "2021 Audi Q5 S-Line", brand: "Audi", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 6200000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 12, name: "2018 Nissan X-Trail", brand: "Nissan", category: "SUV", location: "Thika Road Branch", year: 2018, rating: 3, basePrice: 2400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 13, name: "2022 Toyota Vanguard", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2022, rating: 4, basePrice: 3800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 14, name: "2023 Mercedes-Benz GLC 300", brand: "Mercedes-Benz", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 9200000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 15, name: "2020 Subaru Outback", brand: "Subaru", category: "SUV", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 3400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 16, name: "2021 Isuzu D-Max Double Cab", brand: "Isuzu", category: "Truck", location: "Nakuru Showroom", year: 2021, rating: 4, basePrice: 4500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 17, name: "2022 BMW X5 xDrive30d", brand: "BMW", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 11500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 18, name: "2019 Toyota Harrier", brand: "Toyota", category: "SUV", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 3900000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 19, name: "2021 Toyota Crown Athlete", brand: "Toyota", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 4, basePrice: 3300000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 20, name: "2023 Land Rover Defender 110", brand: "Land Rover", category: "SUV", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 14500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 21, name: "2020 Mazda Demio", brand: "Mazda", category: "Compact", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 1150000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 22, name: "2022 Mitsubishi L200 Warrior", brand: "Mitsubishi", category: "Truck", location: "Nakuru Showroom", year: 2022, rating: 4, basePrice: 4800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 23, name: "2021 Porsche Macan S", brand: "Porsche", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 12000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 24, name: "2019 Honda Vezel Hybrid", brand: "Honda", category: "SUV", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 2300000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 25, name: "2022 Toyota Fortuner GD-6", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 6200000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 26, name: "2023 Volvo XC90 Ultimate", brand: "Volvo", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 11000000, discount: 8, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 27, name: "2020 Toyota Vitz", brand: "Toyota", category: "Compact", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 1250000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 28, name: "2021 Nissan Navara Pro-4X", brand: "Nissan", category: "Truck", location: "Nakuru Showroom", year: 2021, rating: 4, basePrice: 4600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 29, name: "2022 Audi Q7 Quattro", brand: "Audi", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 10500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 30, name: "2019 Suzuki Swift", brand: "Suzuki", category: "Compact", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 1100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 31, name: "2021 Toyota Corolla Axio", brand: "Toyota", category: "Sedan", location: "Westlands Showroom", year: 2021, rating: 4, basePrice: 1950000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 32, name: "2023 Range Rover Sport Dynamic", brand: "Land Rover", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 18000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 33, name: "2020 Toyota Auris", brand: "Toyota", category: "Compact", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 2100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 34, name: "2022 Toyota Hilux Single Cab", brand: "Toyota", category: "Truck", location: "Nakuru Showroom", year: 2022, rating: 4, basePrice: 3800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 35, name: "2021 Mercedes-Benz E200", brand: "Mercedes-Benz", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 7900000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 36, name: "2019 Subaru Impreza", brand: "Subaru", category: "Sedan", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 1800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 37, name: "2022 Toyota Land Cruiser V8 ZX", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 19500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 38, name: "2023 BMW X7 M50i", brand: "BMW", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 17500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 39, name: "2020 Toyota Premio", brand: "Toyota", category: "Sedan", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 2600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 40, name: "2021 Volkswagen Amarok", brand: "Volkswagen", category: "Truck", location: "Nakuru Showroom", year: 2021, rating: 4, basePrice: 5200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 41, name: "2022 Lexus NX 300", brand: "Lexus", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 7400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 42, name: "2019 Toyota Allion", brand: "Toyota", category: "Sedan", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 2300000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 43, name: "2021 Toyota RAV4 Hybrid", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 4600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 44, name: "2023 Porsche Cayenne Coupe", brand: "Porsche", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 16500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 45, name: "2020 Honda Fit", brand: "Honda", category: "Compact", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 1300000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 46, name: "2021 Ford Ranger Raptor", brand: "Ford", category: "Truck", location: "Nakuru Showroom", year: 2021, rating: 5, basePrice: 6500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 47, name: "2022 BMW 3 Series 320i", brand: "BMW", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 5800000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 48, name: "2019 Toyota Noah", brand: "Toyota", category: "Van", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 2800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 49, name: "2021 Toyota Hilux Conquest", brand: "Toyota", category: "Truck", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 5900000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 50, name: "2023 Mercedes-Benz G-Class G63", brand: "Mercedes-Benz", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 32000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 51, name: "2020 Toyota Passo", brand: "Toyota", category: "Compact", location: "Mombasa Road Branch", year: 2020, rating: 3, basePrice: 1050000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 52, name: "2022 Toyota Land Cruiser Prado VXL", brand: "Toyota", category: "SUV", location: "Nakuru Showroom", year: 2022, rating: 5, basePrice: 8200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 53, name: "2021 Audi A4", brand: "Audi", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 4, basePrice: 4900000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 54, name: "2019 Toyota Voxy", brand: "Toyota", category: "Van", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 2900000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 55, name: "2022 Toyota Supra GR", brand: "Toyota", category: "Sports", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 9800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 56, name: "2023 Range Rover Velar", brand: "Land Rover", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 12500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 57, name: "2020 Mazda CX-3", brand: "Mazda", category: "SUV", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 2200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 58, name: "2021 Isuzu D-Max Single Cab", brand: "Isuzu", category: "Truck", location: "Nakuru Showroom", year: 2021, rating: 4, basePrice: 3500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 59, name: "2022 Mercedes-Benz GLE 350", brand: "Mercedes-Benz", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 13500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 60, name: "2019 Nissan Note", brand: "Nissan", category: "Compact", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 980000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 61, name: "2021 Toyota C-HR", brand: "Toyota", category: "SUV", location: "South C, Nairobi", year: 2021, rating: 4, basePrice: 3100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 62, name: "2022 BMW X6 xDrive40i", brand: "BMW", category: "Luxury", location: "Karen Auto Hub", year: 2022, rating: 5, basePrice: 14000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 63, name: "2020 Toyota Fielder", brand: "Toyota", category: "Station Wagon", location: "Embakasi, Nairobi", year: 2020, rating: 4, basePrice: 1850000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 64, name: "2021 Ford Everest Titanium", brand: "Ford", category: "SUV", location: "Parklands, Nairobi", year: 2021, rating: 5, basePrice: 6100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 65, name: "2022 Lexus LX 600", brand: "Lexus", category: "Luxury", location: "Runda, Nairobi", year: 2022, rating: 5, basePrice: 28000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 66, name: "2019 Toyota Alphard", brand: "Toyota", category: "Van", location: "Westlands, Nairobi", year: 2019, rating: 4, basePrice: 4200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 67, name: "2023 Toyota GR Yaris", brand: "Toyota", category: "Sports", location: "Naivasha, Nakuru", year: 2023, rating: 5, basePrice: 5800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 68, name: "2020 Suzuki Alto", brand: "Suzuki", category: "Compact", location: "Juja, Kiambu", year: 2020, rating: 3, basePrice: 850000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 69, name: "2021 Mitsubishi Pajero Sport", brand: "Mitsubishi", category: "SUV", location: "Nakuru Town, Nakuru", year: 2021, rating: 4, basePrice: 5400000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 70, name: "2022 Mercedes-Benz S-Class S500", brand: "Mercedes-Benz", category: "Luxury", location: "Kilimani, Nairobi", year: 2022, rating: 5, basePrice: 22000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 71, name: "2019 Subaru Levorg", brand: "Subaru", category: "Station Wagon", location: "Syokimau, Machakos", year: 2019, rating: 4, basePrice: 2700000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 72, name: "2021 BMW iX3 Electric", brand: "BMW", category: "Electric", location: "Upper Hill, Nairobi", year: 2021, rating: 5, basePrice: 9500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 73, name: "2020 Nissan Juke", brand: "Nissan", category: "SUV", location: "Kitengela, Kajiado", year: 2020, rating: 4, basePrice: 1950000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 74, name: "2023 Toyota Tundra Platinum", brand: "Toyota", category: "Truck", location: "Westlands, Nairobi", year: 2023, rating: 5, basePrice: 13500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 75, name: "2022 Porsche Taycan Electric", brand: "Porsche", category: "Electric", location: "Loresho, Nairobi", year: 2022, rating: 5, basePrice: 16000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 76, name: "2019 Honda CR-V", brand: "Honda", category: "SUV", location: "Kileleshwa, Nairobi", year: 2019, rating: 4, basePrice: 3100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 77, name: "2021 Audi e-tron", brand: "Audi", category: "Electric", location: "Mombasa Road, Nairobi", year: 2021, rating: 5, basePrice: 10800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 78, name: "2020 Toyota Land Cruiser 70 Series", brand: "Toyota", category: "SUV", location: "Karen, Nairobi", year: 2020, rating: 5, basePrice: 6500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 79, name: "2022 Mazda CX-9", brand: "Mazda", category: "SUV", location: "Parklands, Nairobi", year: 2022, rating: 5, basePrice: 5600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 80, name: "2021 Volkswagen Touareg", brand: "Volkswagen", category: "Luxury", location: "Nyali, Mombasa", year: 2021, rating: 5, basePrice: 8900000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 81, name: "2020 Toyota Mark X", brand: "Toyota", category: "Sedan", location: "Kilimani, Nairobi", year: 2020, rating: 4, basePrice: 2400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 82, name: "2023 Mercedes-Benz EQS Electric", brand: "Mercedes-Benz", category: "Electric", location: "Runda, Nairobi", year: 2023, rating: 5, basePrice: 24000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 83, name: "2019 Toyota Raum", brand: "Toyota", category: "Compact", location: "CBD, Nairobi", year: 2019, rating: 3, basePrice: 950000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 84, name: "2021 Nissan Patrol Y62", brand: "Nissan", category: "SUV", location: "Ruiru, Kiambu", year: 2021, rating: 5, basePrice: 11500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 85, name: "2022 BMW 7 Series 740li", brand: "BMW", category: "Luxury", location: "Lavington, Nairobi", year: 2022, rating: 5, basePrice: 18500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 86, name: "2020 Hyundai Tucson", brand: "Hyundai", category: "SUV", location: "Malindi, Kilifi", year: 2020, rating: 4, basePrice: 2900000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 87, name: "2019 Kia Sportage", brand: "Kia", category: "SUV", location: "Kahawa Sukari, Nairobi", year: 2019, rating: 4, basePrice: 2700000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 88, name: "2021 Toyota HiAce Van", brand: "Toyota", category: "Van", location: "Westlands, Nairobi", year: 2021, rating: 4, basePrice: 4100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 89, name: "2023 Range Rover Evoque", brand: "Land Rover", category: "Luxury", location: "Karen, Nairobi", year: 2023, rating: 5, basePrice: 9800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 90, name: "2020 Toyota Hilux Double Cab", brand: "Toyota", category: "Truck", location: "Kilimani, Nairobi", year: 2020, rating: 4, basePrice: 4300000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 91, name: "2022 Lexus RX 450h Hybrid", brand: "Lexus", category: "Luxury", location: "Muthaiga, Nairobi", year: 2022, rating: 5, basePrice: 9900000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 92, name: "2019 Toyota Aqua", brand: "Toyota", category: "Compact", location: "South B, Nairobi", year: 2019, rating: 4, basePrice: 1000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 93, name: "2023 Mercedes-Benz CLA 200", brand: "Mercedes-Benz", category: "Luxury", location: "CBD, Nairobi", year: 2023, rating: 5, basePrice: 6900000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 94, name: "2021 Subaru XV Crosstrek", brand: "Subaru", category: "SUV", location: "Ngong, Kajiado", year: 2021, rating: 4, basePrice: 3000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 95, name: "2022 BMW Z4 Roadster", brand: "BMW", category: "Sports", location: "Riverside, Nairobi", year: 2022, rating: 5, basePrice: 8800000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 96, name: "2020 Toyota Land Cruiser Prado TX-L", brand: "Toyota", category: "SUV", location: "Diani, Mombasa", year: 2020, rating: 5, basePrice: 6400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 97, name: "2019 Nissan Serena", brand: "Nissan", category: "Van", location: "Roysambu, Nairobi", year: 2019, rating: 4, basePrice: 2400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 98, name: "2023 Ford Everest Sport", brand: "Ford", category: "SUV", location: "Langata, Nairobi", year: 2023, rating: 5, basePrice: 7200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 99, name: "2021 Mazda 6 Grand Touring", brand: "Mazda", category: "Sedan", location: "Kileleshwa, Nairobi", year: 2021, rating: 4, basePrice: 3200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 100, name: "2022 Audi RS Q8", brand: "Audi", category: "Luxury", location: "Westlands, Nairobi", year: 2022, rating: 5, basePrice: 24000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 101, name: "2021 Toyota Hilux Invincible", brand: "Toyota", category: "Truck", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 6100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 102, name: "2022 Mercedes-Benz A200", brand: "Mercedes-Benz", category: "Luxury", location: "Karen Auto Hub", year: 2022, rating: 4, basePrice: 4800000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 103, name: "2020 Subaru WRX STI", brand: "Subaru", category: "Sports", location: "Mombasa Road Branch", year: 2020, rating: 5, basePrice: 4500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 104, name: "2023 Ford Ranger Raptor V6", brand: "Ford", category: "Truck", location: "Nakuru Showroom", year: 2023, rating: 5, basePrice: 8500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 105, name: "2022 BMW M4 Competition", brand: "BMW", category: "Sports", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 15500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 106, name: "2019 Mazda CX-8", brand: "Mazda", category: "SUV", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 3800000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 107, name: "2021 Toyota RAV4 Adventure", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 4700000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 108, name: "2022 Lexus ES 350", brand: "Lexus", category: "Luxury", location: "Karen Auto Hub", year: 2022, rating: 5, basePrice: 7100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 109, name: "2020 Volkswagen T-Roc", brand: "Volkswagen", category: "SUV", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 3100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 110, name: "2023 Toyota Land Cruiser 300 GR Sport", brand: "Toyota", category: "SUV", location: "Nakuru Showroom", year: 2023, rating: 5, basePrice: 24000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 111, name: "2021 Audi Q3 Sportback", brand: "Audi", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 4, basePrice: 5100000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 112, name: "2018 Nissan Patrol Nismo", brand: "Nissan", category: "SUV", location: "Thika Road Branch", year: 2018, rating: 5, basePrice: 9500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 113, name: "2022 Toyota Yaris Cross", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2022, rating: 4, basePrice: 3400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 114, name: "2023 Mercedes-Benz GLE Coupe", brand: "Mercedes-Benz", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 16000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 115, name: "2020 Subaru Ascent", brand: "Subaru", category: "SUV", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 4200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 116, name: "2021 Isuzu MU-X", brand: "Isuzu", category: "SUV", location: "Nakuru Showroom", year: 2021, rating: 4, basePrice: 4800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 117, name: "2022 BMW X3 xDrive20i", brand: "BMW", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 7600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 118, name: "2019 Toyota Rush", brand: "Toyota", category: "SUV", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 2200000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 119, name: "2021 Toyota Mark X GR Sport", brand: "Toyota", category: "Sports", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 3600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 120, name: "2023 Land Rover Defender 90", brand: "Land Rover", category: "SUV", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 13800000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 121, name: "2020 Mazda Atenza", brand: "Mazda", category: "Sedan", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 2500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 122, name: "2022 Mitsubishi Triton Athlete", brand: "Mitsubishi", category: "Truck", location: "Nakuru Showroom", year: 2022, rating: 4, basePrice: 5100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 123, name: "2021 Porsche Panamera 4", brand: "Porsche", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 17000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 124, name: "2019 Honda Civic Type R", brand: "Honda", category: "Sports", location: "Thika Road Branch", year: 2019, rating: 5, basePrice: 4200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 125, name: "2022 Toyota Hilux GR Sport", brand: "Toyota", category: "Truck", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 6800000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 126, name: "2023 Volvo XC60 Recharge", brand: "Volvo", category: "SUV", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 9500000, discount: 8, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 127, name: "2020 Toyota Ractis", brand: "Toyota", category: "Compact", location: "Mombasa Road Branch", year: 2020, rating: 3, basePrice: 1100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 128, name: "2021 Nissan Titan XD", brand: "Nissan", category: "Truck", location: "Nakuru Showroom", year: 2021, rating: 4, basePrice: 6200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 129, name: "2022 Audi A6 Quattro", brand: "Audi", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 7800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 130, name: "2019 Suzuki Jimny", brand: "Suzuki", category: "SUV", location: "Thika Road Branch", year: 2019, rating: 5, basePrice: 2800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 131, name: "2021 Toyota Camry Hybrid", brand: "Toyota", category: "Sedan", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 4100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 132, name: "2023 Range Rover Autobiography", brand: "Land Rover", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 29000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 133, name: "2020 Toyota Avensis", brand: "Toyota", category: "Sedan", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 2400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 134, name: "2022 Toyota Land Cruiser 79 Series", brand: "Toyota", category: "Truck", location: "Nakuru Showroom", year: 2022, rating: 5, basePrice: 5800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 135, name: "2021 Mercedes-Benz GLC Coupe", brand: "Mercedes-Benz", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 9100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 136, name: "2019 Subaru Legacy", brand: "Subaru", category: "Sedan", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 2200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 137, name: "2022 Toyota Highlander", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 8900000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 138, name: "2023 BMW M8 Competition", brand: "BMW", category: "Sports", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 24000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 139, name: "2020 Toyota Corolla Sport", brand: "Toyota", category: "Compact", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 2600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 140, name: "2021 Volkswagen T-Cross", brand: "Volkswagen", category: "SUV", location: "Nakuru Showroom", year: 2021, rating: 4, basePrice: 3200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 141, name: "2022 Lexus RX 350L", brand: "Lexus", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 9100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 142, name: "2019 Toyota Isis", brand: "Toyota", category: "Van", location: "Thika Road Branch", year: 2019, rating: 3, basePrice: 1700000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 143, name: "2021 Toyota RAV4 Prime PHEV", brand: "Toyota", category: "Hybrid", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 5300000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 144, name: "2023 Porsche 911 Carrera S", brand: "Porsche", category: "Sports", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 22000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 145, name: "2020 Honda Grace", brand: "Honda", category: "Sedan", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 1750000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 146, name: "2021 Ford Ranger Stormtrak", brand: "Ford", category: "Truck", location: "Nakuru Showroom", year: 2021, rating: 5, basePrice: 6200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 147, name: "2022 BMW i4 Electric Gran Coupe", brand: "BMW", category: "Electric", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 11000000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 148, name: "2019 Toyota Sienta", brand: "Toyota", category: "Van", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 2000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 149, name: "2021 Toyota Land Cruiser Prado TX Limited", brand: "Toyota", category: "SUV", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 7200000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 150, name: "2023 Mercedes-Benz EQS SUV", brand: "Mercedes-Benz", category: "Electric", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 26000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 151, name: "2020 Toyota Passo Moda", brand: "Toyota", category: "Compact", location: "Mombasa Road Branch", year: 2020, rating: 3, basePrice: 1150000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 152, name: "2022 Toyota Fortuner Epic", brand: "Toyota", category: "SUV", location: "Nakuru Showroom", year: 2022, rating: 5, basePrice: 6600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 153, name: "2021 Audi Q8", brand: "Audi", category: "Luxury", location: "Westlands Showroom", year: 2021, rating: 5, basePrice: 14500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 154, name: "2019 Toyota Land Cruiser 200", brand: "Toyota", category: "SUV", location: "Thika Road Branch", year: 2019, rating: 5, basePrice: 12500000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 155, name: "2022 Toyota GR86", brand: "Toyota", category: "Sports", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 5200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 156, name: "2023 Range Rover Sport SVR", brand: "Land Rover", category: "Luxury", location: "Karen Auto Hub", year: 2023, rating: 5, basePrice: 25000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 157, name: "2020 Mazda CX-30", brand: "Mazda", category: "SUV", location: "Mombasa Road Branch", year: 2020, rating: 4, basePrice: 2600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 158, name: "2021 Isuzu D-Max LS", brand: "Isuzu", category: "Truck", location: "Nakuru Showroom", year: 2021, rating: 4, basePrice: 4100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 159, name: "2022 Mercedes-Benz GLS 450", brand: "Mercedes-Benz", category: "Luxury", location: "Westlands Showroom", year: 2022, rating: 5, basePrice: 18000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 160, name: "2019 Nissan X-Trail Hybrid", brand: "Nissan", category: "SUV", location: "Thika Road Branch", year: 2019, rating: 4, basePrice: 2600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000"] },
-    { id: 161, name: "2021 Toyota Corolla Cross", brand: "Toyota", category: "SUV", location: "South C, Nairobi", year: 2021, rating: 5, basePrice: 3800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 162, name: "2022 BMW X4 M", brand: "BMW", category: "Luxury", location: "Karen Auto Hub", year: 2022, rating: 5, basePrice: 14500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000"] },
-    { id: 163, name: "2020 Toyota Allion A18", brand: "Toyota", category: "Sedan", location: "Embakasi, Nairobi", year: 2020, rating: 4, basePrice: 2450000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1000"] },
-    { id: 164, name: "2021 Ford Explorer Platinum", brand: "Ford", category: "SUV", location: "Parklands, Nairobi", year: 2021, rating: 5, basePrice: 8200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=1000"] },
-    { id: 165, name: "2022 Lexus UX 250h", brand: "Lexus", category: "Luxury", location: "Runda, Nairobi", year: 2022, rating: 5, basePrice: 6500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000"] },
-    { id: 166, name: "2019 Toyota HiAce Super GL", brand: "Toyota", category: "Van", location: "Westlands, Nairobi", year: 2019, rating: 4, basePrice: 3800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000"] },
-    { id: 167, name: "2023 Toyota Prius PHEV", brand: "Toyota", category: "Hybrid", location: "Naivasha, Nakuru", year: 2023, rating: 5, basePrice: 4200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 168, name: "2020 Suzuki Vitara", brand: "Suzuki", category: "SUV", location: "Juja, Kiambu", year: 2020, rating: 4, basePrice: 2400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 169, name: "2021 Mitsubishi Outlander", brand: "Mitsubishi", category: "SUV", location: "Nakuru Town, Nakuru", year: 2021, rating: 4, basePrice: 3900000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 170, name: "2022 Mercedes-Benz CLA 45 AMG", brand: "Mercedes-Benz", category: "Sports", location: "Kilimani, Nairobi", year: 2022, rating: 5, basePrice: 9500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 171, name: "2019 Subaru Outback Touring", brand: "Subaru", category: "SUV", location: "Syokimau, Machakos", year: 2019, rating: 4, basePrice: 3100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 172, name: "2021 BMW iX Electric", brand: "BMW", category: "Electric", location: "Upper Hill, Nairobi", year: 2021, rating: 5, basePrice: 17000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 173, name: "2020 Nissan Murano", brand: "Nissan", category: "SUV", location: "Kitengela, Kajiado", year: 2020, rating: 4, basePrice: 3400000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 174, name: "2023 Toyota Tacoma TRD Pro", brand: "Toyota", category: "Truck", location: "Westlands, Nairobi", year: 2023, rating: 5, basePrice: 9200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 175, name: "2022 Porsche Macan GTS", brand: "Porsche", category: "SUV", location: "Loresho, Nairobi", year: 2022, rating: 5, basePrice: 14500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 176, name: "2019 Honda Accord", brand: "Honda", category: "Sedan", location: "Kileleshwa, Nairobi", year: 2019, rating: 4, basePrice: 2800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 177, name: "2021 Audi e-tron GT", brand: "Audi", category: "Electric", location: "Mombasa Road, Nairobi", year: 2021, rating: 5, basePrice: 16500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 178, name: "2020 Toyota Land Cruiser 200 VX", brand: "Toyota", category: "SUV", location: "Karen, Nairobi", year: 2020, rating: 5, basePrice: 14000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 179, name: "2022 Mazda CX-5 Carbon Edition", brand: "Mazda", category: "SUV", location: "Parklands, Nairobi", year: 2022, rating: 5, basePrice: 3900000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 180, name: "2021 Volkswagen Arteon", brand: "Volkswagen", category: "Luxury", location: "Nyali, Mombasa", year: 2021, rating: 4, basePrice: 5200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 181, name: "2020 Toyota Crown Royal", brand: "Toyota", category: "Luxury", location: "Kilimani, Nairobi", year: 2020, rating: 4, basePrice: 3200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 182, name: "2023 Mercedes-Benz EQC Electric", brand: "Mercedes-Benz", category: "Electric", location: "Runda, Nairobi", year: 2023, rating: 5, basePrice: 13500000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 183, name: "2019 Toyota Belta", brand: "Toyota", category: "Compact", location: "CBD, Nairobi", year: 2019, rating: 3, basePrice: 1100000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 184, name: "2021 Nissan Patrol Safari", brand: "Nissan", category: "SUV", location: "Ruiru, Kiambu", year: 2021, rating: 5, basePrice: 7500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 185, name: "2022 BMW 8 Series Gran Coupe", brand: "BMW", category: "Luxury", location: "Lavington, Nairobi", year: 2022, rating: 5, basePrice: 19500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 186, name: "2020 Hyundai Santa Fe", brand: "Hyundai", category: "SUV", location: "Malindi, Kilifi", year: 2020, rating: 4, basePrice: 3800000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 187, name: "2019 Kia Sorento", brand: "Kia", category: "SUV", location: "Kahawa Sukari, Nairobi", year: 2019, rating: 4, basePrice: 3400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 188, name: "2021 Toyota Coaster Bus", brand: "Toyota", category: "Van", location: "Westlands, Nairobi", year: 2021, rating: 4, basePrice: 8500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 189, name: "2023 Range Rover Velar Autobiography", brand: "Land Rover", category: "Luxury", location: "Karen, Nairobi", year: 2023, rating: 5, basePrice: 14500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 190, name: "2020 Toyota Hilux Single Cab 4x4", brand: "Toyota", category: "Truck", location: "Kilimani, Nairobi", year: 2020, rating: 4, basePrice: 3600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 191, name: "2022 Lexus LX 570", brand: "Lexus", category: "Luxury", location: "Muthaiga, Nairobi", year: 2022, rating: 5, basePrice: 21000000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 192, name: "2019 Toyota Vitz Jewel", brand: "Toyota", category: "Compact", location: "South B, Nairobi", year: 2019, rating: 4, basePrice: 1050000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 193, name: "2023 Mercedes-Benz AMG GT", brand: "Mercedes-Benz", category: "Sports", location: "CBD, Nairobi", year: 2023, rating: 5, basePrice: 28000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 194, name: "2021 Subaru Forester STI Sport", brand: "Subaru", category: "SUV", location: "Ngong, Kajiado", year: 2021, rating: 5, basePrice: 3800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 195, name: "2022 BMW M850i", brand: "BMW", category: "Sports", location: "Riverside, Nairobi", year: 2022, rating: 5, basePrice: 21000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 196, name: "2020 Toyota Land Cruiser Prado TRJ150", brand: "Toyota", category: "SUV", location: "Diani, Mombasa", year: 2020, rating: 5, basePrice: 6200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 197, name: "2019 Nissan NV200", brand: "Nissan", category: "Van", location: "Roysambu, Nairobi", year: 2019, rating: 3, basePrice: 1600000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 198, name: "2023 Ford Explorer ST", brand: "Ford", category: "SUV", location: "Langata, Nairobi", year: 2023, rating: 5, basePrice: 8900000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 199, name: "2021 Mazda CX-30 SkyActiv", brand: "Mazda", category: "SUV", location: "Kileleshwa, Nairobi", year: 2021, rating: 4, basePrice: 2800000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 200, name: "2022 Audi RS7 Sportback", brand: "Audi", category: "Luxury", location: "Westlands, Nairobi", year: 2022, rating: 5, basePrice: 25000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] }
-];
-
-const employees = [
-    { name: "Dennis Kiprop", email: "dennis@havenauto.com", role: "Senior Sales Executive", rate: 2.5 },
-    { name: "Anita Mwangi", email: "anita@havenauto.com", role: "Vehicle Sales Agent", rate: 2.0 }
-];
-
-let invoices = [
-    { id: "AUTO-8001", customer: "David Kamau", product: "2021 Toyota Prado TX", salesRep: "Dennis Kiprop", amount: 6800000, status: "Paid" },
-    { id: "AUTO-8002", customer: "Lilian Chebet", product: "2022 Mercedes C200", salesRep: "Anita Mwangi", amount: 6840000, status: "Pending" }
-];
-
-let cart = [];
-let selectedPaymentMethod = 'mpesa';
-
-function getEffectivePrice(item) {
-    return Math.round(item.basePrice * (1 - (item.discount || 0) / 100));
-}
-
-function renderProducts(list){
-    const grid = document.getElementById("itemGrid");
-    if(!grid) return;
-    grid.innerHTML = "";
-    if(list.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align:center; color:#888;">No vehicles match your selected filters.</div>`;
-        return;
-    }
-    list.forEach((item) => {
-        const effPrice = getEffectivePrice(item);
-        const hasDiscount = item.discount > 0;
-
-        grid.innerHTML += `
-        <div class="item-card">
-            <div class="type-badge">FOR SALE</div>
-            <div class="brand-badge">${item.brand || 'Vehicle'}</div>
-            <img src="${item.images[0]}" class="item-image">
-            <div class="card-body">
-                <div class="item-title">${item.name}</div>
-                <div class="location-text"><i class="fa fa-map-marker-alt" style="color:#e67e22;"></i> ${item.location}</div>
-                <div class="stars">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</div>
-                <div style="margin-bottom:10px;">
-                    <span style="font-size:18px; font-weight:bold; color:#e67e22;">KSh ${effPrice.toLocaleString()}</span>
-                    ${hasDiscount ? `<span style="font-size:13px; color:#888; text-decoration:line-through; margin-left:8px;">KSh ${item.basePrice.toLocaleString()}</span>` : ''}
-                </div>
-                <div class="item-info">
-                    <div><i class="fa fa-car"></i> ${item.category}</div>
-                    <div><i class="fa fa-calendar-alt"></i> Model: ${item.year}</div>
-                </div>
-                <div class="card-buttons">
-                    <button class="add-cart-btn" onclick="addToCart(${item.id})"><i class="fa fa-heart"></i> Save</button>
-                    <button class="view-btn" onclick="openModal(${item.id})">Details</button>
-                </div>
-            </div>
-        </div>`;
-    });
-}
-
-function showPage(page, navElement) {
-    if(navElement) {
-        document.querySelectorAll('.nav a').forEach(el => el.classList.remove('active-nav'));
-        navElement.classList.add('active-nav');
-    }
-
-    const catalogSec = document.getElementById("catalogSection");
-    const topSearchSec = document.getElementById("topSearchSection");
-    const filterSidebar = document.getElementById("mainFilterSidebar");
-    const contactSec = document.getElementById("contactSection");
-    const pageTitle = document.getElementById("pageSectionTitle");
-
-    catalogSec.style.display = "none";
-    topSearchSec.style.display = "none";
-    filterSidebar.style.display = "none";
-    contactSec.style.display = "none";
-
-    if (page === 'all') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Available Cars For Sale";
-        renderProducts(products);
-    } else if (page === 'suv') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "SUVs & All-Terrain Vehicles";
-        renderProducts(products.filter(p => p.category === "SUV"));
-    } else if (page === 'sedan') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Executive & Family Sedans";
-        renderProducts(products.filter(p => p.category === "Sedan"));
-    } else if (page === 'truck') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Pickups & Utility Trucks";
-        renderProducts(products.filter(p => p.category === "Truck"));
-    } else if (page === 'luxury') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Luxury & Premium Car Fleet";
-        renderProducts(products.filter(p => p.category === "Luxury"));
-    } else if (page === 'contact') {
-        contactSec.style.display = "block";
-    }
-}
-
-function openModal(id){
-    const item = products.find(p => p.id === id);
-    document.getElementById("itemModal").style.display = "flex";
-    document.getElementById("modalMainImage").src = item.images[0];
-    document.getElementById("modalTitle").innerText = item.name;
-    document.getElementById("modalLocation").innerHTML = `<i class="fa fa-map-marker-alt"></i> ${item.location}`;
-    document.getElementById("modalStars").innerText = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
-    
-    const effPrice = getEffectivePrice(item);
-    const hasDiscount = item.discount > 0;
-    
-    document.getElementById("modalPriceBox").innerHTML = `
-        <span style="font-size:22px; font-weight:bold; color: #e67e22;">KSh ${effPrice.toLocaleString()}</span>
-        ${hasDiscount ? `<span style="font-size:14px; color:#888; text-decoration:line-through; margin-left:10px;">KSh ${item.basePrice.toLocaleString()} (-${item.discount}%)</span>` : ''}
-    `;
-
-    document.getElementById("modalItemInfo").innerHTML = `
-        <div>Brand: <b>${item.brand || 'N/A'}</b></div>
-        <div>Category: <b>${item.category}</b></div>
-        <div>Model Year: <b>${item.year}</b></div>
-        <div>Availability: <b>${item.inStock ? 'In Showroom' : 'Reserved'}</b></div>`;
-
-    const related = products.filter(p => (p.brand === item.brand || p.category === item.category) && p.id !== item.id);
-    const relatedGrid = document.getElementById("relatedGrid");
-    relatedGrid.innerHTML = "";
-    if(related.length === 0) {
-        relatedGrid.innerHTML = "<p style='font-size:13px; color:#777;'>No similar cars in current stock.</p>";
-    } else {
-        related.forEach(rel => {
-            const relEff = getEffectivePrice(rel);
-            relatedGrid.innerHTML += `
-            <div class="related-card" onclick="openModal(${rel.id})">
-                <img src="${rel.images[0]}">
-                <div style="font-size:12px; font-weight:bold; margin-top:5px;">${rel.name}</div>
-                <div style="font-size:12px; color:#e67e22;">KSh ${relEff.toLocaleString()}</div>
-            </div>`;
-        });
-    }
-}
-
-function closeModal(id){ document.getElementById(id).style.display = "none"; }
-
-function addToCart(id) {
-    const item = products.find(p => p.id === id);
-    const existing = cart.find(c => c.id === id);
-    if(existing) { alert("Car is already in your saved shortlist!"); }
-    else { cart.push({ ...item }); }
-    updateCartUI();
-    alert(`${item.name} added to saved cars!`);
-}
-
-function updateCartUI() {
-    document.getElementById("cartCount").innerText = cart.length;
-    const cartList = document.getElementById("cartItemsList");
-    cartList.innerHTML = "";
-    let totalDeposit = 0;
-    cart.forEach((item, idx) => {
-        const effPrice = getEffectivePrice(item);
-        const deposit = Math.round(effPrice * 0.02); // 2% holding deposit
-        totalDeposit += deposit;
-        cartList.innerHTML += `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee;">
-            <div>
-                <b>${item.name}</b><br>
-                <small>Full Price: KSh ${effPrice.toLocaleString()}</small>
-            </div>
-            <div>
-                <b>Deposit: KSh ${deposit.toLocaleString()}</b>
-                <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:red; margin-left:8px; cursor:pointer;"><i class="fa fa-trash"></i></button>
-            </div>
-        </div>`;
-    });
-    document.getElementById("cartTotalPrice").innerText = `KSh ${totalDeposit.toLocaleString()}`;
-}
-
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCartUI();
-}
-
-function openCartModal() {
-    updateCartUI();
-    document.getElementById("cartModal").style.display = "flex";
-}
-
-function selectPayment(method) {
-    selectedPaymentMethod = method;
-    document.querySelectorAll('.payment-method-card').forEach(el => el.classList.remove('active'));
-    if(method === 'mpesa') {
-        document.getElementById('payMpesa').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'block';
-        document.getElementById('cardFields').style.display = 'none';
-    } else if(method === 'card') {
-        document.getElementById('payCard').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'none';
-        document.getElementById('cardFields').style.display = 'grid';
-    } else {
-        document.getElementById('payCod').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'none';
-        document.getElementById('cardFields').style.display = 'none';
-    }
-}
-
-function processPayment(e) {
-    e.preventDefault();
-    if(cart.length === 0) { alert("No saved cars to reserve!"); return; }
-    if(selectedPaymentMethod === 'mpesa') {
-        alert("M-Pesa payment prompt initiated. Complete payment to reserve car.");
-    } else {
-        alert("Holding deposit received! The car has been reserved for your inspection.");
-    }
-    cart = [];
-    updateCartUI();
-    closeModal("cartModal");
-}
-
-/* Admin Portal */
-document.getElementById("mainLogo").addEventListener("click", () => {
-    document.getElementById("adminLoginModal").style.display = "flex";
-});
-
-document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("adminEmail").value;
-    const pwd = document.getElementById("adminPassword").value;
-
-    if(email === "adminacaciabooks@gmail.com" && pwd === "admin123") {
-        closeModal("adminLoginModal");
-        activateAdminDashboard();
-    } else { 
-        alert("Invalid credentials. Access denied."); 
-    }
-});
-
-function activateAdminDashboard() {
-    document.getElementById("publicContainer").style.display = "none";
-    document.getElementById("adminContainer").style.display = "flex";
-    document.getElementById("mainNavbar").innerHTML = `
-        <span style="color:#e67e22; font-weight:bold;"><i class="fa fa-user-tie"></i> Dealership Management Portal</span>
-        <a href="#" onclick="location.reload()" style="background:#e67e22; padding:6px 12px; border-radius:4px; margin-left:10px;"><i class="fa fa-sign-out-alt"></i> Logout</a>`;
-    renderAdminTables();
-}
-
-function switchAdminTab(tab) {
-    document.querySelectorAll('.admin-panel-card').forEach(el => el.style.display = 'none');
-    document.querySelectorAll('.admin-sidebar-menu li').forEach(el => el.classList.remove('active-admin-tab'));
-    document.getElementById(`panel-${tab}`).style.display = 'block';
-    event.currentTarget.classList.add('active-admin-tab');
-}
-
-function renderAdminTables() {
-    const invTable = document.getElementById("adminInvoiceTableBody");
-    invTable.innerHTML = "";
-    let grossSales = 0;
-
-    invoices.forEach(inv => {
-        if(inv.status === "Paid") grossSales += inv.amount;
-        invTable.innerHTML += `
-        <tr>
-            <td><b>${inv.id}</b></td>
-            <td>${inv.customer}</td>
-            <td>${inv.product}</td>
-            <td>${inv.salesRep}</td>
-            <td>KSh ${inv.amount.toLocaleString()}</td>
-            <td><span class="status-badge ${inv.status === 'Paid' ? 'status-success' : 'status-pending'}">${inv.status}</span></td>
-            <td>
-                <button class="action-btn btn-edit" onclick="editInvoice('${inv.id}')"><i class="fa fa-edit"></i> Edit</button>
-                <button class="action-btn btn-delete" onclick="deleteInvoice('${inv.id}')"><i class="fa fa-trash"></i> Delete</button>
-            </td>
-        </tr>`;
-    });
-
-    document.getElementById("revenueGrossSales").innerText = "KSh " + grossSales.toLocaleString();
-
-    const prodTable = document.getElementById("adminProductsTableBody");
-    prodTable.innerHTML = "";
-    products.forEach(p => {
-        const eff = getEffectivePrice(p);
-        prodTable.innerHTML += `
-        <tr>
-            <td><b>${p.name}</b></td>
-            <td><b>${p.brand || 'N/A'}</b></td>
-            <td>${p.category}</td>
-            <td>KSh ${p.basePrice.toLocaleString()}</td>
-            <td><span style="color: ${p.discount > 0 ? '#e74c3c':'#333'}; font-weight: bold;">${p.discount}%</span></td>
-            <td><b style="color:#e67e22;">KSh ${eff.toLocaleString()}</b></td>
-            <td><span class="status-badge ${p.inStock ? 'status-success':'status-pending'}">${p.inStock ? 'In Stock':'Reserved'}</span></td>
-            <td>
-                <button class="action-btn btn-edit" onclick="openDiscountModal(${p.id})"><i class="fa fa-percent"></i> Discount</button>
-            </td>
-        </tr>`;
-    });
-
-    const empTable = document.getElementById("adminEmployeesTableBody");
-    const commTable = document.getElementById("adminCommissionTableBody");
-    empTable.innerHTML = ""; commTable.innerHTML = "";
-    let totalComm = 0;
-    
-    employees.forEach(e => {
-        const salesVolume = invoices
-            .filter(i => i.salesRep === e.name && i.status === "Paid")
-            .reduce((sum, i) => sum + i.amount, 0);
-        const commissionEarned = (salesVolume * e.rate) / 100;
-        totalComm += commissionEarned;
-
-        empTable.innerHTML += `<tr><td><b>${e.name}</b></td><td>${e.role}</td><td>${e.rate}%</td></tr>`;
-        commTable.innerHTML += `<tr><td><b>${e.name}</b></td><td>${e.role}</td><td>KSh ${salesVolume.toLocaleString()}</td><td>${e.rate}%</td><td style="color:#137333; font-weight:bold;">KSh ${commissionEarned.toLocaleString()}</td></tr>`;
-    });
-
-    document.getElementById("revenueCommissionsPaid").innerText = "KSh " + totalComm.toLocaleString();
-}
-
-function openDiscountModal(id) {
-    const item = products.find(p => p.id === id);
-    document.getElementById("discProdId").value = item.id;
-    document.getElementById("discProdNameDisplay").innerText = item.name;
-    document.getElementById("discValue").value = item.discount;
-    document.getElementById("discountModal").style.display = "flex";
-}
-
-document.getElementById("discountForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const id = parseInt(document.getElementById("discProdId").value);
-    const newDisc = parseFloat(document.getElementById("discValue").value);
-
-    const item = products.find(p => p.id === id);
-    if(item) { item.discount = newDisc; }
-
-    renderAdminTables();
-    renderProducts(products);
-    closeModal("discountModal");
-    alert("Discount updated successfully!");
-});
-
-function openInvoiceModal(invId = null) {
-    const repSelect = document.getElementById("invSalesRep");
-    repSelect.innerHTML = employees.map(e => `<option value="${e.name}">${e.name}</option>`).join("");
-
-    if(invId) {
-        const inv = invoices.find(i => i.id === invId);
-        document.getElementById("invoiceModalTitle").innerText = "Edit Sale Contract (" + inv.id + ")";
-        document.getElementById("invId").value = inv.id;
-        document.getElementById("invCustomer").value = inv.customer;
-        document.getElementById("invProduct").value = inv.product;
-        document.getElementById("invSalesRep").value = inv.salesRep;
-        document.getElementById("invAmount").value = inv.amount;
-        document.getElementById("invStatus").value = inv.status;
-    } else {
-        document.getElementById("invoiceModalTitle").innerText = "Create Car Sale Contract";
-        document.getElementById("invoiceForm").reset();
-        document.getElementById("invId").value = "";
-    }
-    document.getElementById("invoiceModal").style.display = "flex";
-}
-
-function editInvoice(id) { openInvoiceModal(id); }
-
-function deleteInvoice(id) {
-    if(confirm(`Delete record ${id}?`)) {
-        invoices = invoices.filter(i => i.id !== id);
-        renderAdminTables();
-    }
-}
-
-document.getElementById("invoiceForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const id = document.getElementById("invId").value;
-    const customer = document.getElementById("invCustomer").value;
-    const product = document.getElementById("invProduct").value;
-    const salesRep = document.getElementById("invSalesRep").value;
-    const amount = parseFloat(document.getElementById("invAmount").value);
-    const status = document.getElementById("invStatus").value;
-
-    if(id) {
-        const index = invoices.findIndex(i => i.id === id);
-        if(index !== -1) { invoices[index] = { id, customer, product, salesRep, amount, status }; }
-    } else {
-        const newId = `AUTO-${8000 + invoices.length + 1}`;
-        invoices.push({ id: newId, customer, product, salesRep, amount, status });
-    }
-
-    renderAdminTables();
-    closeModal("invoiceModal");
-});
-
-function openAddProductModal(){ document.getElementById("addProductModal").style.display = "flex"; }
-
-document.getElementById("addProductForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("addProdName").value;
-    const brand = document.getElementById("addProdBrand").value;
-    const cat = document.getElementById("addProdCat").value;
-    const loc = document.getElementById("addProdLoc").value;
-    const basePrice = parseFloat(document.getElementById("addProdPrice").value);
-    const year = parseInt(document.getElementById("addProdYear").value) || 2022;
-    const discount = parseFloat(document.getElementById("addProdDiscount").value) || 0;
-    const img = document.getElementById("addProdImage").value || "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000";
-
-    const newId = products.length + 1;
-    products.push({ id: newId, name, brand, category: cat, location: loc, year, rating: 5, basePrice, discount, inStock: true, images: [img] });
-    renderProducts(products);
-    renderAdminTables();
-    closeModal("addProductModal");
-});
-
-function applyFilters() {
-    const kw = document.getElementById("filterKeyword").value.toLowerCase();
-    const brand = document.getElementById("filterBrand").value;
-    const cat = document.getElementById("filterCategory").value;
-    const minPrice = parseFloat(document.getElementById("filterMinPrice").value) || 0;
-    const maxPrice = parseFloat(document.getElementById("filterMaxPrice").value) || Infinity;
-    const minYear = document.getElementById("filterYear").value;
-    const inStockOnly = document.getElementById("filterInStockOnly").checked;
-
-    const filtered = products.filter(p => {
-        const eff = getEffectivePrice(p);
-        const matchesKw = p.name.toLowerCase().includes(kw) || p.location.toLowerCase().includes(kw);
-        const matchesBrand = brand === "All" || p.brand === brand;
-        const matchesCat = cat === "All" || p.category === cat;
-        const matchesPrice = eff >= minPrice && eff <= maxPrice;
-        const matchesYear = minYear === "All" || p.year >= parseInt(minYear);
-        const matchesStock = !inStockOnly || p.inStock;
-
-        return matchesKw && matchesBrand && matchesCat && matchesPrice && matchesYear && matchesStock;
-    });
-
-    renderProducts(filtered);
-}
-
-function resetFilters() {
-    document.getElementById("filterKeyword").value = "";
-    document.getElementById("filterBrand").value = "All";
-    document.getElementById("filterCategory").value = "All";
-    document.getElementById("filterMinPrice").value = "";
-    document.getElementById("filterMaxPrice").value = "";
-    document.getElementById("filterYear").value = "All";
-    document.getElementById("filterInStockOnly").checked = false;
-    renderProducts(products);
-}
-
-function topSearch() {
-    const val = document.getElementById("topSearchBar").value.toLowerCase();
-    const filtered = products.filter(p => p.name.toLowerCase().includes(val) || (p.brand && p.brand.toLowerCase().includes(val)) || p.location.toLowerCase().includes(val));
-    renderProducts(filtered);
-}
-
-renderProducts(products);
-</script>
+    <script src="script.js"></script>
 </body>
 </html>
